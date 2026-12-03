@@ -20,7 +20,14 @@ import {
 export const removeHtmlTags = (value?: string | null): string => {
   if (!value) return '';
 
-  return value.replace(/<[^>]*>/g, '');
+  let result = value;
+  let previous;
+  do {
+    previous = result;
+    result = result.replace(/<[^>]*>/g, '');
+  } while (result !== previous);
+
+  return result;
 };
 
 export const displayLabelForItem = (item: FormItem, ellipsize = true) => {
