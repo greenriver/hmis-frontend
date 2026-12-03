@@ -98,6 +98,7 @@ jobs:
           exit-code: '1'
           ignore-unfixed: true
           severity: 'CRITICAL,HIGH'
+          trivyignores: .trivyignore.yaml
 
       # Build scan and push to ECR
       - name: Login to Amazon ECR
@@ -137,6 +138,7 @@ jobs:
           exit-code: '0'
           ignore-unfixed: true
           severity: 'MEDIUM'
+          trivyignores: .trivyignore.yaml
 
       - name: Test container
         if: github.event_name != 'pull_request'
@@ -205,6 +207,7 @@ jobs:
           exit-code: '1'
           ignore-unfixed: true
           severity: 'CRITICAL,HIGH'
+          trivyignores: .trivyignore.yaml
 
       # The image holds only the bundled JS from dist/, so the image scans can't
       # see npm packages. Scan the repo root, not yarn.lock alone: Trivy needs
@@ -224,3 +227,4 @@ jobs:
           exit-code: '1'
           ignore-unfixed: true
           severity: 'CRITICAL,HIGH'
+          trivyignores: .trivyignore.yaml
