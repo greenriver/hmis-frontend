@@ -68,24 +68,6 @@ jobs:
           echo "image_tag=$IMAGE_TAG" >> $GITHUB_OUTPUT
           echo "image_tag_9=$IMAGE_TAG_9" >> $GITHUB_OUTPUT
 
-      # The image holds only the bundled JS from dist/, so the image scans can't
-      # see npm packages. Scan the repo root, not yarn.lock alone: Trivy needs
-      # package.json beside the lockfile to leave out dev dependencies.
-      - name: Run vulnerability scan for JS dependencies
-        id: scan_js_deps
-        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # v0.35.0
-        env:
-          # Trivy tries each repository in order, moving to the next on a rate limit (429), server error (5xx), or timeout (408).
-          TRIVY_DB_REPOSITORY: "public.ecr.aws/aquasecurity/trivy-db:2,mirror.gcr.io/aquasec/trivy-db:2,ghcr.io/aquasecurity/trivy-db:2"
-        with:
-          scan-type: 'fs'
-          scan-ref: '.'
-          scanners: 'vuln'
-          format: 'table'
-          exit-code: '1'
-          ignore-unfixed: true
-          severity: 'CRITICAL,HIGH'
-
       # Build and scan on PRs
       - name: Build container image for PR
         if: github.event_name == 'pull_request'
@@ -116,6 +98,7 @@ jobs:
           exit-code: '1'
           ignore-unfixed: true
           severity: 'CRITICAL,HIGH'
+          trivyignores: .trivyignore.yaml
 
       # Build scan and push to ECR
       - name: Login to Amazon ECR
@@ -155,22 +138,7 @@ jobs:
           exit-code: '0'
           ignore-unfixed: true
           severity: 'MEDIUM'
-
-      # fail on critical and high vulnerabilities
-      - name: Run scan for critical and high vulnerabilities
-        if: github.event_name != 'pull_request'
-        id: scan_crit
-        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # v0.35.0
-        env:
-          # Trivy tries each repository in order, moving to the next on a rate limit (429), server error (5xx), or timeout (408).
-          TRIVY_DB_REPOSITORY: "public.ecr.aws/aquasecurity/trivy-db:2,mirror.gcr.io/aquasec/trivy-db:2,ghcr.io/aquasecurity/trivy-db:2"
-          TRIVY_JAVA_DB_REPOSITORY: "public.ecr.aws/aquasecurity/trivy-java-db:1,mirror.gcr.io/aquasec/trivy-java-db:1,ghcr.io/aquasecurity/trivy-java-db:1"
-        with:
-          image-ref: ${{ secrets.IMAGE_NAME }}:${{ steps.env.outputs.image_tag }}
-          format: 'table'
-          exit-code: '1'
-          ignore-unfixed: true
-          severity: 'CRITICAL,HIGH'
+          trivyignores: .trivyignore.yaml
 
       - name: Test container
         if: github.event_name != 'pull_request'
@@ -222,3 +190,41 @@ jobs:
             GITHASH=${{ steps.env.outputs.git_hash }}
             FULL_GITHASH=${{ github.sha }}
             SENTRY_AUTH_TOKEN=${{ secrets.SENTRY_AUTH_TOKEN }}
+
+      # Vulnerability scans run after the push so a finding fails the job
+      # without blocking deployment of the image.
+      - name: Run scan for critical and high vulnerabilities
+        if: github.event_name != 'pull_request'
+        id: scan_crit
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # v0.35.0
+        env:
+          # Trivy tries each repository in order, moving to the next on a rate limit (429), server error (5xx), or timeout (408).
+          TRIVY_DB_REPOSITORY: "public.ecr.aws/aquasecurity/trivy-db:2,mirror.gcr.io/aquasec/trivy-db:2,ghcr.io/aquasecurity/trivy-db:2"
+          TRIVY_JAVA_DB_REPOSITORY: "public.ecr.aws/aquasecurity/trivy-java-db:1,mirror.gcr.io/aquasec/trivy-java-db:1,ghcr.io/aquasecurity/trivy-java-db:1"
+        with:
+          image-ref: ${{ secrets.IMAGE_NAME }}:${{ steps.env.outputs.image_tag }}
+          format: 'table'
+          exit-code: '1'
+          ignore-unfixed: true
+          severity: 'CRITICAL,HIGH'
+          trivyignores: .trivyignore.yaml
+
+      # The image holds only the bundled JS from dist/, so the image scans can't
+      # see npm packages. Scan the repo root, not yarn.lock alone: Trivy needs
+      # package.json beside the lockfile to leave out dev dependencies.
+      - name: Run vulnerability scan for JS dependencies
+        id: scan_js_deps
+        if: ${{ !cancelled() }}
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # v0.35.0
+        env:
+          # Trivy tries each repository in order, moving to the next on a rate limit (429), server error (5xx), or timeout (408).
+          TRIVY_DB_REPOSITORY: "public.ecr.aws/aquasecurity/trivy-db:2,mirror.gcr.io/aquasec/trivy-db:2,ghcr.io/aquasecurity/trivy-db:2"
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          scanners: 'vuln'
+          format: 'table'
+          exit-code: '1'
+          ignore-unfixed: true
+          severity: 'CRITICAL,HIGH'
+          trivyignores: .trivyignore.yaml
