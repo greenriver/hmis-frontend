@@ -37,9 +37,9 @@ export const InactiveBanner = ({
     <Alert
       severity='info'
       action={
-        project.access.canExitClosedProjectEnrollments && (
+        project.access.canExitClosedProjectEnrollments ? (
           <ExitClosedProjectEnrollmentsButton project={project} />
-        )
+        ) : undefined
       }
     >
       This project is closed

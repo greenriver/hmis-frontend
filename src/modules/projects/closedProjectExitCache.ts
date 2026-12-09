@@ -1,3 +1,4 @@
+import { evictUnitsQuery } from '@/modules/units/util';
 import { cache } from '@/providers/apolloClient';
 
 // Cached records whose data can change when a closed project's open
@@ -5,13 +6,7 @@ import { cache } from '@/providers/apolloClient';
 // households, and releases any unit assigned to an exited enrollment.
 const EVICTED_TYPENAMES = ['Enrollment', 'Household', 'Unit', 'UnitGroup'];
 
-const PROJECT_FIELDS = [
-  'enrollments',
-  'households',
-  'units',
-  'unitTypes',
-  'unitGroups',
-];
+const PROJECT_FIELDS = ['enrollments', 'households'];
 
 /**
  * Clear cached data that may still show enrollments as open after
@@ -27,6 +22,9 @@ export const evictAfterClosedProjectExit = (projectId: string) => {
   PROJECT_FIELDS.forEach((fieldName) =>
     cache.evict({ id: projectCacheId, fieldName })
   );
+  // Units released by the exit: the project's unit lists and the
+  // available-units pick list.
+  evictUnitsQuery(projectId);
 
   Object.keys(cache.extract()).forEach((cacheId) => {
     const typename = cacheId.split(':')[0];

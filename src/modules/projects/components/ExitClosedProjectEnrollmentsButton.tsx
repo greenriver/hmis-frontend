@@ -35,15 +35,21 @@ const ExitClosedProjectEnrollmentsButton = ({
       onCompleted: (data) => {
         const payload = data.exitClosedProjectEnrollments;
         if (!payload) return;
+        // Clear the cache even on errors: another run on this project (for
+        // example one whose request timed out) may still be exiting households.
+        evictAfterClosedProjectExit(project.id);
         if (payload.errors.length > 0) {
           setErrorState(partitionValidations(payload.errors));
           return;
         }
         setResult(payload);
-        evictAfterClosedProjectExit(project.id);
       },
-      onError: (apolloError) =>
-        setErrorState({ ...emptyErrorState, apolloError }),
+      onError: (apolloError) => {
+        // Each household is exited in its own transaction, so a failed or
+        // timed-out run can leave some households already exited.
+        evictAfterClosedProjectExit(project.id);
+        setErrorState({ ...emptyErrorState, apolloError });
+      },
     });
 
   const handleClose = () => {
@@ -108,6 +114,13 @@ const ExitClosedProjectEnrollmentsButton = ({
           </Stack>
         ) : (
           <Stack gap={2}>
+            {errorState.apolloError && (
+              <Alert severity='warning'>
+                Some households may have been exited before the error. It is
+                safe to run the exit again: households that were already exited
+                are not affected.
+              </Alert>
+            )}
             <Typography>
               Every open household in <b>{project.projectName}</b> will be
               exited on the project end date, <b>{endDate}</b>, with the
