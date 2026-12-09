@@ -178,6 +178,7 @@ mutation ExitClosedProjectEnrollments($projectId: ID!) {
     skippedHouseholds {
       householdId
       shortHouseholdId
+      enrollmentId
       reason
     }
     errors {

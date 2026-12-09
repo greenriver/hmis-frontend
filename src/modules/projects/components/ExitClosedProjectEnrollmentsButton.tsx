@@ -103,9 +103,13 @@ const ExitClosedProjectEnrollmentsButton = ({
                     <Typography
                       component='li'
                       variant='body2'
-                      key={household.householdId}
+                      // An enrollment with no Household ID is reported on its own, by enrollment ID
+                      key={household.householdId || household.enrollmentId}
                     >
-                      Household {household.shortHouseholdId}: {household.reason}
+                      {household.householdId
+                        ? `Household ${household.shortHouseholdId}`
+                        : `Enrollment ${household.enrollmentId}`}
+                      : {household.reason}
                     </Typography>
                   ))}
                 </Stack>
