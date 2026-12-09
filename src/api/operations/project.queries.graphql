@@ -168,6 +168,25 @@ mutation DeleteProject($input: DeleteProjectInput!) {
   }
 }
 
+mutation ExitClosedProjectEnrollments($projectId: ID!) {
+  exitClosedProjectEnrollments(projectId: $projectId) {
+    project {
+      id
+    }
+    exitedHouseholdCount
+    exitedEnrollmentCount
+    skippedHouseholds {
+      householdId
+      shortHouseholdId
+      enrollmentId
+      reason
+    }
+    errors {
+      ...ValidationErrorFields
+    }
+  }
+}
+
 query GetFunder($id: ID!) {
   funder(id: $id) {
     ...FunderFields

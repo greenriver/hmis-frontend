@@ -89,6 +89,7 @@ fragment ProjectAccessFields on ProjectAccess {
   canDeleteProject
   canEnrollClients
   canEditEnrollments
+  canExitClosedProjectEnrollments
   canViewEnrollmentDetails
   canEditProjectDetails
   canViewUnits
