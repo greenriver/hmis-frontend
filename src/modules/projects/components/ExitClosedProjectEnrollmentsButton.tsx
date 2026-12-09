@@ -9,7 +9,7 @@ import {
   partitionValidations,
 } from '@/modules/errors/util';
 import { parseAndFormatDate } from '@/modules/hmis/hmisUtil';
-import { cache } from '@/providers/apolloClient';
+import { evictAfterClosedProjectExit } from '@/modules/projects/closedProjectExitCache';
 import {
   ExitClosedProjectEnrollmentsMutation,
   ProjectAllFieldsFragment,
@@ -40,8 +40,7 @@ const ExitClosedProjectEnrollmentsButton = ({
           return;
         }
         setResult(payload);
-        cache.evict({ id: `Project:${project.id}`, fieldName: 'enrollments' });
-        cache.evict({ id: `Project:${project.id}`, fieldName: 'households' });
+        evictAfterClosedProjectExit(project.id);
       },
       onError: (apolloError) =>
         setErrorState({ ...emptyErrorState, apolloError }),
@@ -72,8 +71,10 @@ const ExitClosedProjectEnrollmentsButton = ({
         title='Exit Open Enrollments'
         confirmText={result ? 'Close' : 'Exit Enrollments'}
         onConfirm={result ? handleClose : () => exitEnrollments()}
-        onCancel={handleClose}
-        hideCancelButton={!!result}
+        // Don't allow closing while the exit is running: the result (including
+        // skipped households) arrives after, and would be lost or shown stale.
+        onCancel={loading ? undefined : handleClose}
+        hideCancelButton={!!result || loading}
         loading={loading}
         errorState={errorState}
       >
