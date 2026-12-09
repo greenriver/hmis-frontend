@@ -3,6 +3,7 @@ import { Alert, Chip, Grid, Stack, Tooltip, Typography } from '@mui/material';
 import { addDays, isBefore } from 'date-fns';
 import { ReactNode } from 'react';
 
+import ExitClosedProjectEnrollmentsButton from './ExitClosedProjectEnrollmentsButton';
 import { useProjectDashboardContext } from './ProjectDashboard';
 
 import ButtonLink from '@/components/elements/ButtonLink';
@@ -33,7 +34,14 @@ export const InactiveBanner = ({
     project.operatingEndDate
   );
   return (
-    <Alert severity='info'>
+    <Alert
+      severity='info'
+      action={
+        project.access.canExitClosedProjectEnrollments && (
+          <ExitClosedProjectEnrollmentsButton project={project} />
+        )
+      }
+    >
       This project is closed
       {dateRange && `. Project operated from ${dateRange}.`}
     </Alert>
