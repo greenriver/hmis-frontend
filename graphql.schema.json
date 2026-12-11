@@ -29257,6 +29257,26 @@
             "deprecationReason": null
           },
           {
+            "name": "columnLabels",
+            "description": "Column header labels, for group components that render as a table",
+            "args": [],
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "component",
             "description": "Component to use for display/input of this item",
             "args": [],

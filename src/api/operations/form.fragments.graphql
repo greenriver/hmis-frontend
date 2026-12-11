@@ -46,6 +46,7 @@ fragment ItemFields on FormItem {
   briefText
   readonlyText
   helperText
+  columnLabels
   required
   warnIfEmpty
   hidden
