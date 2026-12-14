@@ -54,6 +54,7 @@ import {
   FormDefinitionFieldsForEditorFragment,
   FormDefinitionJson,
   FormItem,
+  FormRole,
   PickListType,
   useGetPickListQuery,
   ItemType,
@@ -191,6 +192,22 @@ const FormItemEditor: React.FC<Props> = ({
       setValue('disabledDisplay', null);
     }
   }, [hiddenValue, setValue]);
+
+  // required is only valid on an INPUT_GROUP group; clear it when the component changes away
+  useEffect(() => {
+    if (
+      itemTypeValue === ItemType.Group &&
+      itemComponentValue !== Component.InputGroup
+    ) {
+      setValue('required', null);
+    }
+  }, [itemTypeValue, itemComponentValue, setValue]);
+
+  // Public external forms enforce "at least one checked" on a required INPUT_GROUP
+  const showRequireAtLeastOne =
+    definition.role === FormRole.ExternalForm &&
+    itemTypeValue === ItemType.Group &&
+    itemComponentValue === Component.InputGroup;
 
   const onLabelBlur = useCallback(
     (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -341,6 +358,15 @@ const FormItemEditor: React.FC<Props> = ({
               )}
             {isQuestionItem && !lockSystemFieldControls && (
               <RequiredOptionalRadio control={control} setValue={setValue} />
+            )}
+            {showRequireAtLeastOne && (
+              <ControlledCheckbox
+                name='required'
+                control={control}
+                label='Require at least one'
+                helperText='On the public form, at least one checkbox in this group must be checked before submitting. Has no effect if the group has no checkboxes.'
+                sx={{ width: 'fit-content' }}
+              />
             )}
             <ControlledTextInput
               required={isQuestionItem}
