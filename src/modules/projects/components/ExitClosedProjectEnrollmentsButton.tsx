@@ -3,6 +3,7 @@ import pluralize from 'pluralize';
 import { useState } from 'react';
 
 import ConfirmationDialog from '@/components/elements/ConfirmationDialog';
+import RouterLink from '@/components/elements/RouterLink';
 import {
   emptyErrorState,
   ErrorState,
@@ -10,11 +11,13 @@ import {
 } from '@/modules/errors/util';
 import { parseAndFormatDate } from '@/modules/hmis/hmisUtil';
 import { evictAfterClosedProjectExit } from '@/modules/projects/closedProjectExitCache';
+import { EnrollmentDashboardRoutes } from '@/routes/routes';
 import {
   ExitClosedProjectEnrollmentsMutation,
   ProjectAllFieldsFragment,
   useExitClosedProjectEnrollmentsMutation,
 } from '@/types/gqlTypes';
+import { generateSafePath } from '@/utils/pathEncoding';
 
 type ExitResult = NonNullable<
   ExitClosedProjectEnrollmentsMutation['exitClosedProjectEnrollments']
@@ -59,7 +62,7 @@ const ExitClosedProjectEnrollmentsButton = ({
   };
 
   const endDate = parseAndFormatDate(project.operatingEndDate);
-  const skipped = result?.skippedHouseholds || [];
+  const skipped = result?.skippedEnrollments || [];
 
   return (
     <>
@@ -95,21 +98,30 @@ const ExitClosedProjectEnrollmentsButton = ({
             {skipped.length > 0 && (
               <Alert severity='warning'>
                 <Typography variant='body2' sx={{ mb: 1 }}>
-                  {skipped.length} {pluralize('household', skipped.length)}{' '}
+                  {skipped.length} {pluralize('enrollment', skipped.length)}{' '}
                   {skipped.length === 1 ? 'was' : 'were'} left open:
                 </Typography>
                 <Stack component='ul' gap={0.5} sx={{ m: 0, pl: 2 }}>
-                  {skipped.map((household) => (
+                  {skipped.map(({ enrollmentId, clientId, reason }) => (
                     <Typography
                       component='li'
                       variant='body2'
-                      // An enrollment with no Household ID is reported on its own, by enrollment ID
-                      key={household.householdId || household.enrollmentId}
+                      key={enrollmentId}
                     >
-                      {household.householdId
-                        ? `Household ${household.shortHouseholdId}`
-                        : `Enrollment ${household.enrollmentId}`}
-                      : {household.reason}
+                      {clientId ? (
+                        <RouterLink
+                          to={generateSafePath(
+                            EnrollmentDashboardRoutes.ENROLLMENT_OVERVIEW,
+                            { clientId, enrollmentId }
+                          )}
+                          openInNew
+                        >
+                          Enrollment {enrollmentId}
+                        </RouterLink>
+                      ) : (
+                        `Enrollment ${enrollmentId}`
+                      )}
+                      : {reason}
                     </Typography>
                   ))}
                 </Stack>
@@ -126,16 +138,25 @@ const ExitClosedProjectEnrollmentsButton = ({
               </Alert>
             )}
             <Typography>
-              Every open household in <b>{project.projectName}</b> will be
-              exited on the project end date, <b>{endDate}</b>, with the
-              destination "No exit interview completed".
+              Open enrollments in <b>{project.projectName}</b> will be exited on
+              the Operating End Date, <b>{endDate}</b>, with the destination "No
+              exit interview completed".
             </Typography>
-            <Typography>
-              Households are left open if a member has an incomplete enrollment,
-              entered after the end date, entered on the end date in a project
-              that doesn't allow same-day exits, or has an active Coordinated
-              Entry referral. They will be listed after the exit.
-            </Typography>
+            <div>
+              <Typography>
+                Enrollments will remain open if the enrollment, or another
+                enrollment in its household:
+              </Typography>
+              <Typography component='ul' sx={{ my: 0.5, pl: 3 }}>
+                <li>Is incomplete</li>
+                <li>Has an entry date after the project Operating End Date</li>
+                <li>
+                  Has an entry date on the end date, in a project that doesn't
+                  allow same-day exits
+                </li>
+                <li>Has an active Coordinated Entry referral</li>
+              </Typography>
+            </div>
           </Stack>
         )}
       </ConfirmationDialog>
