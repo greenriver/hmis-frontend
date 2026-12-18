@@ -3916,6 +3916,8 @@ export type FormItem = {
   bounds?: Maybe<Array<ValueBound>>;
   /** Label to use for placeholder and population table */
   briefText?: Maybe<Scalars['String']['output']>;
+  /** Column header labels, for group components that render as a table */
+  columnLabels?: Maybe<Array<Scalars['String']['output']>>;
   /** Component to use for display/input of this item */
   component?: Maybe<Component>;
   /** Custom rules that apply to this item */
@@ -11933,6 +11935,7 @@ export type GetAssessmentQuery = {
           briefText?: string | null;
           readonlyText?: string | null;
           helperText?: string | null;
+          columnLabels?: Array<string> | null;
           required?: boolean | null;
           warnIfEmpty?: boolean | null;
           hidden?: boolean | null;
@@ -11958,6 +11961,7 @@ export type GetAssessmentQuery = {
             briefText?: string | null;
             readonlyText?: string | null;
             helperText?: string | null;
+            columnLabels?: Array<string> | null;
             required?: boolean | null;
             warnIfEmpty?: boolean | null;
             hidden?: boolean | null;
@@ -11983,6 +11987,7 @@ export type GetAssessmentQuery = {
               briefText?: string | null;
               readonlyText?: string | null;
               helperText?: string | null;
+              columnLabels?: Array<string> | null;
               required?: boolean | null;
               warnIfEmpty?: boolean | null;
               hidden?: boolean | null;
@@ -12008,6 +12013,7 @@ export type GetAssessmentQuery = {
                 briefText?: string | null;
                 readonlyText?: string | null;
                 helperText?: string | null;
+                columnLabels?: Array<string> | null;
                 required?: boolean | null;
                 warnIfEmpty?: boolean | null;
                 hidden?: boolean | null;
@@ -12033,6 +12039,7 @@ export type GetAssessmentQuery = {
                   briefText?: string | null;
                   readonlyText?: string | null;
                   helperText?: string | null;
+                  columnLabels?: Array<string> | null;
                   required?: boolean | null;
                   warnIfEmpty?: boolean | null;
                   hidden?: boolean | null;
@@ -12454,6 +12461,7 @@ export type GetAssessmentQuery = {
           briefText?: string | null;
           readonlyText?: string | null;
           helperText?: string | null;
+          columnLabels?: Array<string> | null;
           required?: boolean | null;
           warnIfEmpty?: boolean | null;
           hidden?: boolean | null;
@@ -12479,6 +12487,7 @@ export type GetAssessmentQuery = {
             briefText?: string | null;
             readonlyText?: string | null;
             helperText?: string | null;
+            columnLabels?: Array<string> | null;
             required?: boolean | null;
             warnIfEmpty?: boolean | null;
             hidden?: boolean | null;
@@ -12504,6 +12513,7 @@ export type GetAssessmentQuery = {
               briefText?: string | null;
               readonlyText?: string | null;
               helperText?: string | null;
+              columnLabels?: Array<string> | null;
               required?: boolean | null;
               warnIfEmpty?: boolean | null;
               hidden?: boolean | null;
@@ -12529,6 +12539,7 @@ export type GetAssessmentQuery = {
                 briefText?: string | null;
                 readonlyText?: string | null;
                 helperText?: string | null;
+                columnLabels?: Array<string> | null;
                 required?: boolean | null;
                 warnIfEmpty?: boolean | null;
                 hidden?: boolean | null;
@@ -12554,6 +12565,7 @@ export type GetAssessmentQuery = {
                   briefText?: string | null;
                   readonlyText?: string | null;
                   helperText?: string | null;
+                  columnLabels?: Array<string> | null;
                   required?: boolean | null;
                   warnIfEmpty?: boolean | null;
                   hidden?: boolean | null;
@@ -19085,6 +19097,7 @@ export type CeReferralStepFieldsFragment = {
         briefText?: string | null;
         readonlyText?: string | null;
         helperText?: string | null;
+        columnLabels?: Array<string> | null;
         required?: boolean | null;
         warnIfEmpty?: boolean | null;
         hidden?: boolean | null;
@@ -19110,6 +19123,7 @@ export type CeReferralStepFieldsFragment = {
           briefText?: string | null;
           readonlyText?: string | null;
           helperText?: string | null;
+          columnLabels?: Array<string> | null;
           required?: boolean | null;
           warnIfEmpty?: boolean | null;
           hidden?: boolean | null;
@@ -19135,6 +19149,7 @@ export type CeReferralStepFieldsFragment = {
             briefText?: string | null;
             readonlyText?: string | null;
             helperText?: string | null;
+            columnLabels?: Array<string> | null;
             required?: boolean | null;
             warnIfEmpty?: boolean | null;
             hidden?: boolean | null;
@@ -19160,6 +19175,7 @@ export type CeReferralStepFieldsFragment = {
               briefText?: string | null;
               readonlyText?: string | null;
               helperText?: string | null;
+              columnLabels?: Array<string> | null;
               required?: boolean | null;
               warnIfEmpty?: boolean | null;
               hidden?: boolean | null;
@@ -19185,6 +19201,7 @@ export type CeReferralStepFieldsFragment = {
                 briefText?: string | null;
                 readonlyText?: string | null;
                 helperText?: string | null;
+                columnLabels?: Array<string> | null;
                 required?: boolean | null;
                 warnIfEmpty?: boolean | null;
                 hidden?: boolean | null;
@@ -19902,6 +19919,7 @@ export type StartCeReferralStepMutation = {
             briefText?: string | null;
             readonlyText?: string | null;
             helperText?: string | null;
+            columnLabels?: Array<string> | null;
             required?: boolean | null;
             warnIfEmpty?: boolean | null;
             hidden?: boolean | null;
@@ -19927,6 +19945,7 @@ export type StartCeReferralStepMutation = {
               briefText?: string | null;
               readonlyText?: string | null;
               helperText?: string | null;
+              columnLabels?: Array<string> | null;
               required?: boolean | null;
               warnIfEmpty?: boolean | null;
               hidden?: boolean | null;
@@ -19952,6 +19971,7 @@ export type StartCeReferralStepMutation = {
                 briefText?: string | null;
                 readonlyText?: string | null;
                 helperText?: string | null;
+                columnLabels?: Array<string> | null;
                 required?: boolean | null;
                 warnIfEmpty?: boolean | null;
                 hidden?: boolean | null;
@@ -19977,6 +19997,7 @@ export type StartCeReferralStepMutation = {
                   briefText?: string | null;
                   readonlyText?: string | null;
                   helperText?: string | null;
+                  columnLabels?: Array<string> | null;
                   required?: boolean | null;
                   warnIfEmpty?: boolean | null;
                   hidden?: boolean | null;
@@ -20002,6 +20023,7 @@ export type StartCeReferralStepMutation = {
                     briefText?: string | null;
                     readonlyText?: string | null;
                     helperText?: string | null;
+                    columnLabels?: Array<string> | null;
                     required?: boolean | null;
                     warnIfEmpty?: boolean | null;
                     hidden?: boolean | null;
@@ -20605,6 +20627,7 @@ export type SubmitCeReferralStepMutation = {
             briefText?: string | null;
             readonlyText?: string | null;
             helperText?: string | null;
+            columnLabels?: Array<string> | null;
             required?: boolean | null;
             warnIfEmpty?: boolean | null;
             hidden?: boolean | null;
@@ -20630,6 +20653,7 @@ export type SubmitCeReferralStepMutation = {
               briefText?: string | null;
               readonlyText?: string | null;
               helperText?: string | null;
+              columnLabels?: Array<string> | null;
               required?: boolean | null;
               warnIfEmpty?: boolean | null;
               hidden?: boolean | null;
@@ -20655,6 +20679,7 @@ export type SubmitCeReferralStepMutation = {
                 briefText?: string | null;
                 readonlyText?: string | null;
                 helperText?: string | null;
+                columnLabels?: Array<string> | null;
                 required?: boolean | null;
                 warnIfEmpty?: boolean | null;
                 hidden?: boolean | null;
@@ -20680,6 +20705,7 @@ export type SubmitCeReferralStepMutation = {
                   briefText?: string | null;
                   readonlyText?: string | null;
                   helperText?: string | null;
+                  columnLabels?: Array<string> | null;
                   required?: boolean | null;
                   warnIfEmpty?: boolean | null;
                   hidden?: boolean | null;
@@ -20705,6 +20731,7 @@ export type SubmitCeReferralStepMutation = {
                     briefText?: string | null;
                     readonlyText?: string | null;
                     helperText?: string | null;
+                    columnLabels?: Array<string> | null;
                     required?: boolean | null;
                     warnIfEmpty?: boolean | null;
                     hidden?: boolean | null;
@@ -22580,6 +22607,7 @@ export type GetCeReferralStepQuery = {
           briefText?: string | null;
           readonlyText?: string | null;
           helperText?: string | null;
+          columnLabels?: Array<string> | null;
           required?: boolean | null;
           warnIfEmpty?: boolean | null;
           hidden?: boolean | null;
@@ -22605,6 +22633,7 @@ export type GetCeReferralStepQuery = {
             briefText?: string | null;
             readonlyText?: string | null;
             helperText?: string | null;
+            columnLabels?: Array<string> | null;
             required?: boolean | null;
             warnIfEmpty?: boolean | null;
             hidden?: boolean | null;
@@ -22630,6 +22659,7 @@ export type GetCeReferralStepQuery = {
               briefText?: string | null;
               readonlyText?: string | null;
               helperText?: string | null;
+              columnLabels?: Array<string> | null;
               required?: boolean | null;
               warnIfEmpty?: boolean | null;
               hidden?: boolean | null;
@@ -22655,6 +22685,7 @@ export type GetCeReferralStepQuery = {
                 briefText?: string | null;
                 readonlyText?: string | null;
                 helperText?: string | null;
+                columnLabels?: Array<string> | null;
                 required?: boolean | null;
                 warnIfEmpty?: boolean | null;
                 hidden?: boolean | null;
@@ -22680,6 +22711,7 @@ export type GetCeReferralStepQuery = {
                   briefText?: string | null;
                   readonlyText?: string | null;
                   helperText?: string | null;
+                  columnLabels?: Array<string> | null;
                   required?: boolean | null;
                   warnIfEmpty?: boolean | null;
                   hidden?: boolean | null;
@@ -25973,6 +26005,7 @@ export type ClientDetailFormsQuery = {
           briefText?: string | null;
           readonlyText?: string | null;
           helperText?: string | null;
+          columnLabels?: Array<string> | null;
           required?: boolean | null;
           warnIfEmpty?: boolean | null;
           hidden?: boolean | null;
@@ -25998,6 +26031,7 @@ export type ClientDetailFormsQuery = {
             briefText?: string | null;
             readonlyText?: string | null;
             helperText?: string | null;
+            columnLabels?: Array<string> | null;
             required?: boolean | null;
             warnIfEmpty?: boolean | null;
             hidden?: boolean | null;
@@ -26023,6 +26057,7 @@ export type ClientDetailFormsQuery = {
               briefText?: string | null;
               readonlyText?: string | null;
               helperText?: string | null;
+              columnLabels?: Array<string> | null;
               required?: boolean | null;
               warnIfEmpty?: boolean | null;
               hidden?: boolean | null;
@@ -26048,6 +26083,7 @@ export type ClientDetailFormsQuery = {
                 briefText?: string | null;
                 readonlyText?: string | null;
                 helperText?: string | null;
+                columnLabels?: Array<string> | null;
                 required?: boolean | null;
                 warnIfEmpty?: boolean | null;
                 hidden?: boolean | null;
@@ -26073,6 +26109,7 @@ export type ClientDetailFormsQuery = {
                   briefText?: string | null;
                   readonlyText?: string | null;
                   helperText?: string | null;
+                  columnLabels?: Array<string> | null;
                   required?: boolean | null;
                   warnIfEmpty?: boolean | null;
                   hidden?: boolean | null;
@@ -29313,6 +29350,7 @@ export type GetDirectReferralFormDefinitionQuery = {
         briefText?: string | null;
         readonlyText?: string | null;
         helperText?: string | null;
+        columnLabels?: Array<string> | null;
         required?: boolean | null;
         warnIfEmpty?: boolean | null;
         hidden?: boolean | null;
@@ -29338,6 +29376,7 @@ export type GetDirectReferralFormDefinitionQuery = {
           briefText?: string | null;
           readonlyText?: string | null;
           helperText?: string | null;
+          columnLabels?: Array<string> | null;
           required?: boolean | null;
           warnIfEmpty?: boolean | null;
           hidden?: boolean | null;
@@ -29363,6 +29402,7 @@ export type GetDirectReferralFormDefinitionQuery = {
             briefText?: string | null;
             readonlyText?: string | null;
             helperText?: string | null;
+            columnLabels?: Array<string> | null;
             required?: boolean | null;
             warnIfEmpty?: boolean | null;
             hidden?: boolean | null;
@@ -29388,6 +29428,7 @@ export type GetDirectReferralFormDefinitionQuery = {
               briefText?: string | null;
               readonlyText?: string | null;
               helperText?: string | null;
+              columnLabels?: Array<string> | null;
               required?: boolean | null;
               warnIfEmpty?: boolean | null;
               hidden?: boolean | null;
@@ -29413,6 +29454,7 @@ export type GetDirectReferralFormDefinitionQuery = {
                 briefText?: string | null;
                 readonlyText?: string | null;
                 helperText?: string | null;
+                columnLabels?: Array<string> | null;
                 required?: boolean | null;
                 warnIfEmpty?: boolean | null;
                 hidden?: boolean | null;
@@ -30495,6 +30537,7 @@ export type AllEnrollmentDetailsFragment = {
           briefText?: string | null;
           readonlyText?: string | null;
           helperText?: string | null;
+          columnLabels?: Array<string> | null;
           required?: boolean | null;
           warnIfEmpty?: boolean | null;
           hidden?: boolean | null;
@@ -30520,6 +30563,7 @@ export type AllEnrollmentDetailsFragment = {
             briefText?: string | null;
             readonlyText?: string | null;
             helperText?: string | null;
+            columnLabels?: Array<string> | null;
             required?: boolean | null;
             warnIfEmpty?: boolean | null;
             hidden?: boolean | null;
@@ -30545,6 +30589,7 @@ export type AllEnrollmentDetailsFragment = {
               briefText?: string | null;
               readonlyText?: string | null;
               helperText?: string | null;
+              columnLabels?: Array<string> | null;
               required?: boolean | null;
               warnIfEmpty?: boolean | null;
               hidden?: boolean | null;
@@ -30570,6 +30615,7 @@ export type AllEnrollmentDetailsFragment = {
                 briefText?: string | null;
                 readonlyText?: string | null;
                 helperText?: string | null;
+                columnLabels?: Array<string> | null;
                 required?: boolean | null;
                 warnIfEmpty?: boolean | null;
                 hidden?: boolean | null;
@@ -30595,6 +30641,7 @@ export type AllEnrollmentDetailsFragment = {
                   briefText?: string | null;
                   readonlyText?: string | null;
                   helperText?: string | null;
+                  columnLabels?: Array<string> | null;
                   required?: boolean | null;
                   warnIfEmpty?: boolean | null;
                   hidden?: boolean | null;
@@ -32258,6 +32305,7 @@ export type GetEnrollmentDetailsQuery = {
             briefText?: string | null;
             readonlyText?: string | null;
             helperText?: string | null;
+            columnLabels?: Array<string> | null;
             required?: boolean | null;
             warnIfEmpty?: boolean | null;
             hidden?: boolean | null;
@@ -32283,6 +32331,7 @@ export type GetEnrollmentDetailsQuery = {
               briefText?: string | null;
               readonlyText?: string | null;
               helperText?: string | null;
+              columnLabels?: Array<string> | null;
               required?: boolean | null;
               warnIfEmpty?: boolean | null;
               hidden?: boolean | null;
@@ -32308,6 +32357,7 @@ export type GetEnrollmentDetailsQuery = {
                 briefText?: string | null;
                 readonlyText?: string | null;
                 helperText?: string | null;
+                columnLabels?: Array<string> | null;
                 required?: boolean | null;
                 warnIfEmpty?: boolean | null;
                 hidden?: boolean | null;
@@ -32333,6 +32383,7 @@ export type GetEnrollmentDetailsQuery = {
                   briefText?: string | null;
                   readonlyText?: string | null;
                   helperText?: string | null;
+                  columnLabels?: Array<string> | null;
                   required?: boolean | null;
                   warnIfEmpty?: boolean | null;
                   hidden?: boolean | null;
@@ -32358,6 +32409,7 @@ export type GetEnrollmentDetailsQuery = {
                     briefText?: string | null;
                     readonlyText?: string | null;
                     helperText?: string | null;
+                    columnLabels?: Array<string> | null;
                     required?: boolean | null;
                     warnIfEmpty?: boolean | null;
                     hidden?: boolean | null;
@@ -33304,6 +33356,7 @@ export type ExternalFormSubmissionFieldsFragment = {
         briefText?: string | null;
         readonlyText?: string | null;
         helperText?: string | null;
+        columnLabels?: Array<string> | null;
         required?: boolean | null;
         warnIfEmpty?: boolean | null;
         hidden?: boolean | null;
@@ -33329,6 +33382,7 @@ export type ExternalFormSubmissionFieldsFragment = {
           briefText?: string | null;
           readonlyText?: string | null;
           helperText?: string | null;
+          columnLabels?: Array<string> | null;
           required?: boolean | null;
           warnIfEmpty?: boolean | null;
           hidden?: boolean | null;
@@ -33354,6 +33408,7 @@ export type ExternalFormSubmissionFieldsFragment = {
             briefText?: string | null;
             readonlyText?: string | null;
             helperText?: string | null;
+            columnLabels?: Array<string> | null;
             required?: boolean | null;
             warnIfEmpty?: boolean | null;
             hidden?: boolean | null;
@@ -33379,6 +33434,7 @@ export type ExternalFormSubmissionFieldsFragment = {
               briefText?: string | null;
               readonlyText?: string | null;
               helperText?: string | null;
+              columnLabels?: Array<string> | null;
               required?: boolean | null;
               warnIfEmpty?: boolean | null;
               hidden?: boolean | null;
@@ -33404,6 +33460,7 @@ export type ExternalFormSubmissionFieldsFragment = {
                 briefText?: string | null;
                 readonlyText?: string | null;
                 helperText?: string | null;
+                columnLabels?: Array<string> | null;
                 required?: boolean | null;
                 warnIfEmpty?: boolean | null;
                 hidden?: boolean | null;
@@ -33990,6 +34047,7 @@ export type GetExternalFormSubmissionQuery = {
           briefText?: string | null;
           readonlyText?: string | null;
           helperText?: string | null;
+          columnLabels?: Array<string> | null;
           required?: boolean | null;
           warnIfEmpty?: boolean | null;
           hidden?: boolean | null;
@@ -34015,6 +34073,7 @@ export type GetExternalFormSubmissionQuery = {
             briefText?: string | null;
             readonlyText?: string | null;
             helperText?: string | null;
+            columnLabels?: Array<string> | null;
             required?: boolean | null;
             warnIfEmpty?: boolean | null;
             hidden?: boolean | null;
@@ -34040,6 +34099,7 @@ export type GetExternalFormSubmissionQuery = {
               briefText?: string | null;
               readonlyText?: string | null;
               helperText?: string | null;
+              columnLabels?: Array<string> | null;
               required?: boolean | null;
               warnIfEmpty?: boolean | null;
               hidden?: boolean | null;
@@ -34065,6 +34125,7 @@ export type GetExternalFormSubmissionQuery = {
                 briefText?: string | null;
                 readonlyText?: string | null;
                 helperText?: string | null;
+                columnLabels?: Array<string> | null;
                 required?: boolean | null;
                 warnIfEmpty?: boolean | null;
                 hidden?: boolean | null;
@@ -34090,6 +34151,7 @@ export type GetExternalFormSubmissionQuery = {
                   briefText?: string | null;
                   readonlyText?: string | null;
                   helperText?: string | null;
+                  columnLabels?: Array<string> | null;
                   required?: boolean | null;
                   warnIfEmpty?: boolean | null;
                   hidden?: boolean | null;
@@ -34590,6 +34652,7 @@ export type ItemFieldsFragment = {
   briefText?: string | null;
   readonlyText?: string | null;
   helperText?: string | null;
+  columnLabels?: Array<string> | null;
   required?: boolean | null;
   warnIfEmpty?: boolean | null;
   hidden?: boolean | null;
@@ -34693,6 +34756,7 @@ export type FormDefinitionJsonFieldsFragment = {
     briefText?: string | null;
     readonlyText?: string | null;
     helperText?: string | null;
+    columnLabels?: Array<string> | null;
     required?: boolean | null;
     warnIfEmpty?: boolean | null;
     hidden?: boolean | null;
@@ -34718,6 +34782,7 @@ export type FormDefinitionJsonFieldsFragment = {
       briefText?: string | null;
       readonlyText?: string | null;
       helperText?: string | null;
+      columnLabels?: Array<string> | null;
       required?: boolean | null;
       warnIfEmpty?: boolean | null;
       hidden?: boolean | null;
@@ -34743,6 +34808,7 @@ export type FormDefinitionJsonFieldsFragment = {
         briefText?: string | null;
         readonlyText?: string | null;
         helperText?: string | null;
+        columnLabels?: Array<string> | null;
         required?: boolean | null;
         warnIfEmpty?: boolean | null;
         hidden?: boolean | null;
@@ -34768,6 +34834,7 @@ export type FormDefinitionJsonFieldsFragment = {
           briefText?: string | null;
           readonlyText?: string | null;
           helperText?: string | null;
+          columnLabels?: Array<string> | null;
           required?: boolean | null;
           warnIfEmpty?: boolean | null;
           hidden?: boolean | null;
@@ -34793,6 +34860,7 @@ export type FormDefinitionJsonFieldsFragment = {
             briefText?: string | null;
             readonlyText?: string | null;
             helperText?: string | null;
+            columnLabels?: Array<string> | null;
             required?: boolean | null;
             warnIfEmpty?: boolean | null;
             hidden?: boolean | null;
@@ -35226,6 +35294,7 @@ export type FormDefinitionFieldsFragment = {
       briefText?: string | null;
       readonlyText?: string | null;
       helperText?: string | null;
+      columnLabels?: Array<string> | null;
       required?: boolean | null;
       warnIfEmpty?: boolean | null;
       hidden?: boolean | null;
@@ -35251,6 +35320,7 @@ export type FormDefinitionFieldsFragment = {
         briefText?: string | null;
         readonlyText?: string | null;
         helperText?: string | null;
+        columnLabels?: Array<string> | null;
         required?: boolean | null;
         warnIfEmpty?: boolean | null;
         hidden?: boolean | null;
@@ -35276,6 +35346,7 @@ export type FormDefinitionFieldsFragment = {
           briefText?: string | null;
           readonlyText?: string | null;
           helperText?: string | null;
+          columnLabels?: Array<string> | null;
           required?: boolean | null;
           warnIfEmpty?: boolean | null;
           hidden?: boolean | null;
@@ -35301,6 +35372,7 @@ export type FormDefinitionFieldsFragment = {
             briefText?: string | null;
             readonlyText?: string | null;
             helperText?: string | null;
+            columnLabels?: Array<string> | null;
             required?: boolean | null;
             warnIfEmpty?: boolean | null;
             hidden?: boolean | null;
@@ -35326,6 +35398,7 @@ export type FormDefinitionFieldsFragment = {
               briefText?: string | null;
               readonlyText?: string | null;
               helperText?: string | null;
+              columnLabels?: Array<string> | null;
               required?: boolean | null;
               warnIfEmpty?: boolean | null;
               hidden?: boolean | null;
@@ -35749,6 +35822,7 @@ export type FormDefinitionFieldsForJsonEditorFragment = {
       briefText?: string | null;
       readonlyText?: string | null;
       helperText?: string | null;
+      columnLabels?: Array<string> | null;
       required?: boolean | null;
       warnIfEmpty?: boolean | null;
       hidden?: boolean | null;
@@ -35774,6 +35848,7 @@ export type FormDefinitionFieldsForJsonEditorFragment = {
         briefText?: string | null;
         readonlyText?: string | null;
         helperText?: string | null;
+        columnLabels?: Array<string> | null;
         required?: boolean | null;
         warnIfEmpty?: boolean | null;
         hidden?: boolean | null;
@@ -35799,6 +35874,7 @@ export type FormDefinitionFieldsForJsonEditorFragment = {
           briefText?: string | null;
           readonlyText?: string | null;
           helperText?: string | null;
+          columnLabels?: Array<string> | null;
           required?: boolean | null;
           warnIfEmpty?: boolean | null;
           hidden?: boolean | null;
@@ -35824,6 +35900,7 @@ export type FormDefinitionFieldsForJsonEditorFragment = {
             briefText?: string | null;
             readonlyText?: string | null;
             helperText?: string | null;
+            columnLabels?: Array<string> | null;
             required?: boolean | null;
             warnIfEmpty?: boolean | null;
             hidden?: boolean | null;
@@ -35849,6 +35926,7 @@ export type FormDefinitionFieldsForJsonEditorFragment = {
               briefText?: string | null;
               readonlyText?: string | null;
               helperText?: string | null;
+              columnLabels?: Array<string> | null;
               required?: boolean | null;
               warnIfEmpty?: boolean | null;
               hidden?: boolean | null;
@@ -36274,6 +36352,7 @@ export type FormDefinitionFieldsForEditorFragment = {
       briefText?: string | null;
       readonlyText?: string | null;
       helperText?: string | null;
+      columnLabels?: Array<string> | null;
       required?: boolean | null;
       warnIfEmpty?: boolean | null;
       hidden?: boolean | null;
@@ -36299,6 +36378,7 @@ export type FormDefinitionFieldsForEditorFragment = {
         briefText?: string | null;
         readonlyText?: string | null;
         helperText?: string | null;
+        columnLabels?: Array<string> | null;
         required?: boolean | null;
         warnIfEmpty?: boolean | null;
         hidden?: boolean | null;
@@ -36324,6 +36404,7 @@ export type FormDefinitionFieldsForEditorFragment = {
           briefText?: string | null;
           readonlyText?: string | null;
           helperText?: string | null;
+          columnLabels?: Array<string> | null;
           required?: boolean | null;
           warnIfEmpty?: boolean | null;
           hidden?: boolean | null;
@@ -36349,6 +36430,7 @@ export type FormDefinitionFieldsForEditorFragment = {
             briefText?: string | null;
             readonlyText?: string | null;
             helperText?: string | null;
+            columnLabels?: Array<string> | null;
             required?: boolean | null;
             warnIfEmpty?: boolean | null;
             hidden?: boolean | null;
@@ -36374,6 +36456,7 @@ export type FormDefinitionFieldsForEditorFragment = {
               briefText?: string | null;
               readonlyText?: string | null;
               helperText?: string | null;
+              columnLabels?: Array<string> | null;
               required?: boolean | null;
               warnIfEmpty?: boolean | null;
               hidden?: boolean | null;
@@ -36861,6 +36944,7 @@ export type UpdateFormDefinitionMutation = {
           briefText?: string | null;
           readonlyText?: string | null;
           helperText?: string | null;
+          columnLabels?: Array<string> | null;
           required?: boolean | null;
           warnIfEmpty?: boolean | null;
           hidden?: boolean | null;
@@ -36886,6 +36970,7 @@ export type UpdateFormDefinitionMutation = {
             briefText?: string | null;
             readonlyText?: string | null;
             helperText?: string | null;
+            columnLabels?: Array<string> | null;
             required?: boolean | null;
             warnIfEmpty?: boolean | null;
             hidden?: boolean | null;
@@ -36911,6 +36996,7 @@ export type UpdateFormDefinitionMutation = {
               briefText?: string | null;
               readonlyText?: string | null;
               helperText?: string | null;
+              columnLabels?: Array<string> | null;
               required?: boolean | null;
               warnIfEmpty?: boolean | null;
               hidden?: boolean | null;
@@ -36936,6 +37022,7 @@ export type UpdateFormDefinitionMutation = {
                 briefText?: string | null;
                 readonlyText?: string | null;
                 helperText?: string | null;
+                columnLabels?: Array<string> | null;
                 required?: boolean | null;
                 warnIfEmpty?: boolean | null;
                 hidden?: boolean | null;
@@ -36961,6 +37048,7 @@ export type UpdateFormDefinitionMutation = {
                   briefText?: string | null;
                   readonlyText?: string | null;
                   helperText?: string | null;
+                  columnLabels?: Array<string> | null;
                   required?: boolean | null;
                   warnIfEmpty?: boolean | null;
                   hidden?: boolean | null;
@@ -37409,6 +37497,7 @@ export type UpdateFormDefinitionFromJsonEditorMutation = {
           briefText?: string | null;
           readonlyText?: string | null;
           helperText?: string | null;
+          columnLabels?: Array<string> | null;
           required?: boolean | null;
           warnIfEmpty?: boolean | null;
           hidden?: boolean | null;
@@ -37434,6 +37523,7 @@ export type UpdateFormDefinitionFromJsonEditorMutation = {
             briefText?: string | null;
             readonlyText?: string | null;
             helperText?: string | null;
+            columnLabels?: Array<string> | null;
             required?: boolean | null;
             warnIfEmpty?: boolean | null;
             hidden?: boolean | null;
@@ -37459,6 +37549,7 @@ export type UpdateFormDefinitionFromJsonEditorMutation = {
               briefText?: string | null;
               readonlyText?: string | null;
               helperText?: string | null;
+              columnLabels?: Array<string> | null;
               required?: boolean | null;
               warnIfEmpty?: boolean | null;
               hidden?: boolean | null;
@@ -37484,6 +37575,7 @@ export type UpdateFormDefinitionFromJsonEditorMutation = {
                 briefText?: string | null;
                 readonlyText?: string | null;
                 helperText?: string | null;
+                columnLabels?: Array<string> | null;
                 required?: boolean | null;
                 warnIfEmpty?: boolean | null;
                 hidden?: boolean | null;
@@ -37509,6 +37601,7 @@ export type UpdateFormDefinitionFromJsonEditorMutation = {
                   briefText?: string | null;
                   readonlyText?: string | null;
                   helperText?: string | null;
+                  columnLabels?: Array<string> | null;
                   required?: boolean | null;
                   warnIfEmpty?: boolean | null;
                   hidden?: boolean | null;
@@ -38351,6 +38444,7 @@ export type GetFormDefinitionQuery = {
         briefText?: string | null;
         readonlyText?: string | null;
         helperText?: string | null;
+        columnLabels?: Array<string> | null;
         required?: boolean | null;
         warnIfEmpty?: boolean | null;
         hidden?: boolean | null;
@@ -38376,6 +38470,7 @@ export type GetFormDefinitionQuery = {
           briefText?: string | null;
           readonlyText?: string | null;
           helperText?: string | null;
+          columnLabels?: Array<string> | null;
           required?: boolean | null;
           warnIfEmpty?: boolean | null;
           hidden?: boolean | null;
@@ -38401,6 +38496,7 @@ export type GetFormDefinitionQuery = {
             briefText?: string | null;
             readonlyText?: string | null;
             helperText?: string | null;
+            columnLabels?: Array<string> | null;
             required?: boolean | null;
             warnIfEmpty?: boolean | null;
             hidden?: boolean | null;
@@ -38426,6 +38522,7 @@ export type GetFormDefinitionQuery = {
               briefText?: string | null;
               readonlyText?: string | null;
               helperText?: string | null;
+              columnLabels?: Array<string> | null;
               required?: boolean | null;
               warnIfEmpty?: boolean | null;
               hidden?: boolean | null;
@@ -38451,6 +38548,7 @@ export type GetFormDefinitionQuery = {
                 briefText?: string | null;
                 readonlyText?: string | null;
                 helperText?: string | null;
+                columnLabels?: Array<string> | null;
                 required?: boolean | null;
                 warnIfEmpty?: boolean | null;
                 hidden?: boolean | null;
@@ -38880,6 +38978,7 @@ export type GetStaticFormDefinitionQuery = {
         briefText?: string | null;
         readonlyText?: string | null;
         helperText?: string | null;
+        columnLabels?: Array<string> | null;
         required?: boolean | null;
         warnIfEmpty?: boolean | null;
         hidden?: boolean | null;
@@ -38905,6 +39004,7 @@ export type GetStaticFormDefinitionQuery = {
           briefText?: string | null;
           readonlyText?: string | null;
           helperText?: string | null;
+          columnLabels?: Array<string> | null;
           required?: boolean | null;
           warnIfEmpty?: boolean | null;
           hidden?: boolean | null;
@@ -38930,6 +39030,7 @@ export type GetStaticFormDefinitionQuery = {
             briefText?: string | null;
             readonlyText?: string | null;
             helperText?: string | null;
+            columnLabels?: Array<string> | null;
             required?: boolean | null;
             warnIfEmpty?: boolean | null;
             hidden?: boolean | null;
@@ -38955,6 +39056,7 @@ export type GetStaticFormDefinitionQuery = {
               briefText?: string | null;
               readonlyText?: string | null;
               helperText?: string | null;
+              columnLabels?: Array<string> | null;
               required?: boolean | null;
               warnIfEmpty?: boolean | null;
               hidden?: boolean | null;
@@ -38980,6 +39082,7 @@ export type GetStaticFormDefinitionQuery = {
                 briefText?: string | null;
                 readonlyText?: string | null;
                 helperText?: string | null;
+                columnLabels?: Array<string> | null;
                 required?: boolean | null;
                 warnIfEmpty?: boolean | null;
                 hidden?: boolean | null;
@@ -39411,6 +39514,7 @@ export type GetServiceFormDefinitionQuery = {
         briefText?: string | null;
         readonlyText?: string | null;
         helperText?: string | null;
+        columnLabels?: Array<string> | null;
         required?: boolean | null;
         warnIfEmpty?: boolean | null;
         hidden?: boolean | null;
@@ -39436,6 +39540,7 @@ export type GetServiceFormDefinitionQuery = {
           briefText?: string | null;
           readonlyText?: string | null;
           helperText?: string | null;
+          columnLabels?: Array<string> | null;
           required?: boolean | null;
           warnIfEmpty?: boolean | null;
           hidden?: boolean | null;
@@ -39461,6 +39566,7 @@ export type GetServiceFormDefinitionQuery = {
             briefText?: string | null;
             readonlyText?: string | null;
             helperText?: string | null;
+            columnLabels?: Array<string> | null;
             required?: boolean | null;
             warnIfEmpty?: boolean | null;
             hidden?: boolean | null;
@@ -39486,6 +39592,7 @@ export type GetServiceFormDefinitionQuery = {
               briefText?: string | null;
               readonlyText?: string | null;
               helperText?: string | null;
+              columnLabels?: Array<string> | null;
               required?: boolean | null;
               warnIfEmpty?: boolean | null;
               hidden?: boolean | null;
@@ -39511,6 +39618,7 @@ export type GetServiceFormDefinitionQuery = {
                 briefText?: string | null;
                 readonlyText?: string | null;
                 helperText?: string | null;
+                columnLabels?: Array<string> | null;
                 required?: boolean | null;
                 warnIfEmpty?: boolean | null;
                 hidden?: boolean | null;
@@ -39943,6 +40051,7 @@ export type GetAssessmentFormDefinitionQuery = {
         briefText?: string | null;
         readonlyText?: string | null;
         helperText?: string | null;
+        columnLabels?: Array<string> | null;
         required?: boolean | null;
         warnIfEmpty?: boolean | null;
         hidden?: boolean | null;
@@ -39968,6 +40077,7 @@ export type GetAssessmentFormDefinitionQuery = {
           briefText?: string | null;
           readonlyText?: string | null;
           helperText?: string | null;
+          columnLabels?: Array<string> | null;
           required?: boolean | null;
           warnIfEmpty?: boolean | null;
           hidden?: boolean | null;
@@ -39993,6 +40103,7 @@ export type GetAssessmentFormDefinitionQuery = {
             briefText?: string | null;
             readonlyText?: string | null;
             helperText?: string | null;
+            columnLabels?: Array<string> | null;
             required?: boolean | null;
             warnIfEmpty?: boolean | null;
             hidden?: boolean | null;
@@ -40018,6 +40129,7 @@ export type GetAssessmentFormDefinitionQuery = {
               briefText?: string | null;
               readonlyText?: string | null;
               helperText?: string | null;
+              columnLabels?: Array<string> | null;
               required?: boolean | null;
               warnIfEmpty?: boolean | null;
               hidden?: boolean | null;
@@ -40043,6 +40155,7 @@ export type GetAssessmentFormDefinitionQuery = {
                 briefText?: string | null;
                 readonlyText?: string | null;
                 helperText?: string | null;
+                columnLabels?: Array<string> | null;
                 required?: boolean | null;
                 warnIfEmpty?: boolean | null;
                 hidden?: boolean | null;
@@ -42494,6 +42607,7 @@ export type GetFormDefinitionFieldsForEditorQuery = {
         briefText?: string | null;
         readonlyText?: string | null;
         helperText?: string | null;
+        columnLabels?: Array<string> | null;
         required?: boolean | null;
         warnIfEmpty?: boolean | null;
         hidden?: boolean | null;
@@ -42519,6 +42633,7 @@ export type GetFormDefinitionFieldsForEditorQuery = {
           briefText?: string | null;
           readonlyText?: string | null;
           helperText?: string | null;
+          columnLabels?: Array<string> | null;
           required?: boolean | null;
           warnIfEmpty?: boolean | null;
           hidden?: boolean | null;
@@ -42544,6 +42659,7 @@ export type GetFormDefinitionFieldsForEditorQuery = {
             briefText?: string | null;
             readonlyText?: string | null;
             helperText?: string | null;
+            columnLabels?: Array<string> | null;
             required?: boolean | null;
             warnIfEmpty?: boolean | null;
             hidden?: boolean | null;
@@ -42569,6 +42685,7 @@ export type GetFormDefinitionFieldsForEditorQuery = {
               briefText?: string | null;
               readonlyText?: string | null;
               helperText?: string | null;
+              columnLabels?: Array<string> | null;
               required?: boolean | null;
               warnIfEmpty?: boolean | null;
               hidden?: boolean | null;
@@ -42594,6 +42711,7 @@ export type GetFormDefinitionFieldsForEditorQuery = {
                 briefText?: string | null;
                 readonlyText?: string | null;
                 helperText?: string | null;
+                columnLabels?: Array<string> | null;
                 required?: boolean | null;
                 warnIfEmpty?: boolean | null;
                 hidden?: boolean | null;
@@ -43024,6 +43142,7 @@ export type GetFormDefinitionFieldsForJsonEditorQuery = {
         briefText?: string | null;
         readonlyText?: string | null;
         helperText?: string | null;
+        columnLabels?: Array<string> | null;
         required?: boolean | null;
         warnIfEmpty?: boolean | null;
         hidden?: boolean | null;
@@ -43049,6 +43168,7 @@ export type GetFormDefinitionFieldsForJsonEditorQuery = {
           briefText?: string | null;
           readonlyText?: string | null;
           helperText?: string | null;
+          columnLabels?: Array<string> | null;
           required?: boolean | null;
           warnIfEmpty?: boolean | null;
           hidden?: boolean | null;
@@ -43074,6 +43194,7 @@ export type GetFormDefinitionFieldsForJsonEditorQuery = {
             briefText?: string | null;
             readonlyText?: string | null;
             helperText?: string | null;
+            columnLabels?: Array<string> | null;
             required?: boolean | null;
             warnIfEmpty?: boolean | null;
             hidden?: boolean | null;
@@ -43099,6 +43220,7 @@ export type GetFormDefinitionFieldsForJsonEditorQuery = {
               briefText?: string | null;
               readonlyText?: string | null;
               helperText?: string | null;
+              columnLabels?: Array<string> | null;
               required?: boolean | null;
               warnIfEmpty?: boolean | null;
               hidden?: boolean | null;
@@ -43124,6 +43246,7 @@ export type GetFormDefinitionFieldsForJsonEditorQuery = {
                 briefText?: string | null;
                 readonlyText?: string | null;
                 helperText?: string | null;
+                columnLabels?: Array<string> | null;
                 required?: boolean | null;
                 warnIfEmpty?: boolean | null;
                 hidden?: boolean | null;
@@ -43546,6 +43669,7 @@ export type GetParsedFormDefinitionQuery = {
         briefText?: string | null;
         readonlyText?: string | null;
         helperText?: string | null;
+        columnLabels?: Array<string> | null;
         required?: boolean | null;
         warnIfEmpty?: boolean | null;
         hidden?: boolean | null;
@@ -43571,6 +43695,7 @@ export type GetParsedFormDefinitionQuery = {
           briefText?: string | null;
           readonlyText?: string | null;
           helperText?: string | null;
+          columnLabels?: Array<string> | null;
           required?: boolean | null;
           warnIfEmpty?: boolean | null;
           hidden?: boolean | null;
@@ -43596,6 +43721,7 @@ export type GetParsedFormDefinitionQuery = {
             briefText?: string | null;
             readonlyText?: string | null;
             helperText?: string | null;
+            columnLabels?: Array<string> | null;
             required?: boolean | null;
             warnIfEmpty?: boolean | null;
             hidden?: boolean | null;
@@ -43621,6 +43747,7 @@ export type GetParsedFormDefinitionQuery = {
               briefText?: string | null;
               readonlyText?: string | null;
               helperText?: string | null;
+              columnLabels?: Array<string> | null;
               required?: boolean | null;
               warnIfEmpty?: boolean | null;
               hidden?: boolean | null;
@@ -43646,6 +43773,7 @@ export type GetParsedFormDefinitionQuery = {
                 briefText?: string | null;
                 readonlyText?: string | null;
                 helperText?: string | null;
+                columnLabels?: Array<string> | null;
                 required?: boolean | null;
                 warnIfEmpty?: boolean | null;
                 hidden?: boolean | null;
@@ -46136,6 +46264,7 @@ export type OccurrencePointFormFieldsFragment = {
         briefText?: string | null;
         readonlyText?: string | null;
         helperText?: string | null;
+        columnLabels?: Array<string> | null;
         required?: boolean | null;
         warnIfEmpty?: boolean | null;
         hidden?: boolean | null;
@@ -46161,6 +46290,7 @@ export type OccurrencePointFormFieldsFragment = {
           briefText?: string | null;
           readonlyText?: string | null;
           helperText?: string | null;
+          columnLabels?: Array<string> | null;
           required?: boolean | null;
           warnIfEmpty?: boolean | null;
           hidden?: boolean | null;
@@ -46186,6 +46316,7 @@ export type OccurrencePointFormFieldsFragment = {
             briefText?: string | null;
             readonlyText?: string | null;
             helperText?: string | null;
+            columnLabels?: Array<string> | null;
             required?: boolean | null;
             warnIfEmpty?: boolean | null;
             hidden?: boolean | null;
@@ -46211,6 +46342,7 @@ export type OccurrencePointFormFieldsFragment = {
               briefText?: string | null;
               readonlyText?: string | null;
               helperText?: string | null;
+              columnLabels?: Array<string> | null;
               required?: boolean | null;
               warnIfEmpty?: boolean | null;
               hidden?: boolean | null;
@@ -46236,6 +46368,7 @@ export type OccurrencePointFormFieldsFragment = {
                 briefText?: string | null;
                 readonlyText?: string | null;
                 helperText?: string | null;
+                columnLabels?: Array<string> | null;
                 required?: boolean | null;
                 warnIfEmpty?: boolean | null;
                 hidden?: boolean | null;
@@ -54379,6 +54512,7 @@ export const ItemFieldsFragmentDoc = gql`
     briefText
     readonlyText
     helperText
+    columnLabels
     required
     warnIfEmpty
     hidden

@@ -143,6 +143,10 @@ const DisabilityTable = ({
     ]
   );
 
+  const statusLabel = item.columnLabels?.[0] || 'Status';
+  const disablingConditionLabel =
+    item.columnLabels?.[1] || 'Disabling Condition';
+
   // IDs for accessibility labels
   const statusId = useId();
   const disablingConditionId = useId();
@@ -159,7 +163,7 @@ const DisabilityTable = ({
       noLabel: !label,
       inputProps: {
         label,
-        placeholder: idx === 0 ? 'Select Status' : 'Select Disabling Condition',
+        placeholder: `Select ${idx === 0 ? statusLabel : disablingConditionLabel}`,
         // Reads as "Physical Disability Status" or "Physical Disability Disabling Condition"
         ariaLabelledBy:
           disabilityTypeLabelId &&
@@ -191,8 +195,10 @@ const DisabilityTable = ({
             <TableCell>
               <Box sx={customVisuallyHidden}>Disability</Box>
             </TableCell>
-            <TableCell id={statusId}>Status</TableCell>
-            <TableCell id={disablingConditionId}>Disabling Condition</TableCell>
+            <TableCell id={statusId}>{statusLabel}</TableCell>
+            <TableCell id={disablingConditionId}>
+              {disablingConditionLabel}
+            </TableCell>
           </TableRow>
         </TableHead>
       )}
