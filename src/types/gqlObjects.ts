@@ -7365,15 +7365,16 @@ export const HmisObjectSchemas: GqlSchema[] = [
     ],
   },
   {
-    name: 'SkippedHousehold',
+    name: 'SkippedEnrollment',
     fields: [
+      { name: 'clientId', type: { kind: 'SCALAR', name: 'ID', ofType: null } },
       {
         name: 'enrollmentId',
-        type: { kind: 'SCALAR', name: 'ID', ofType: null },
-      },
-      {
-        name: 'householdId',
-        type: { kind: 'SCALAR', name: 'ID', ofType: null },
+        type: {
+          kind: 'NON_NULL',
+          name: null,
+          ofType: { kind: 'SCALAR', name: 'ID', ofType: null },
+        },
       },
       {
         name: 'reason',
@@ -7382,10 +7383,6 @@ export const HmisObjectSchemas: GqlSchema[] = [
           name: null,
           ofType: { kind: 'SCALAR', name: 'String', ofType: null },
         },
-      },
-      {
-        name: 'shortHouseholdId',
-        type: { kind: 'SCALAR', name: 'String', ofType: null },
       },
     ],
   },

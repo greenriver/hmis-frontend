@@ -26449,7 +26449,7 @@
             "deprecationReason": null
           },
           {
-            "name": "skippedHouseholds",
+            "name": "skippedEnrollments",
             "description": null,
             "args": [],
             "type": {
@@ -26460,7 +26460,7 @@
                 "name": null,
                 "ofType": {
                   "kind": "OBJECT",
-                  "name": "SkippedHousehold",
+                  "name": "SkippedEnrollment",
                   "ofType": null
                 }
               }
@@ -38611,7 +38611,7 @@
           },
           {
             "name": "exitClosedProjectEnrollments",
-            "description": "Exit all open households in a closed project on the project operating end\ndate. Households that cannot be exited are left open and returned with a reason.",
+            "description": "Exit all open households in a closed project on the project operating end\ndate. Households that cannot be exited are left open, and their open\nenrollments are returned with a reason.",
             "args": [
               {
                 "name": "projectId",
@@ -55321,13 +55321,13 @@
       },
       {
         "kind": "OBJECT",
-        "name": "SkippedHousehold",
-        "description": "A household that was left open by a bulk exit, with the reason it was skipped",
+        "name": "SkippedEnrollment",
+        "description": "An enrollment that was left open by a bulk exit, with the reason its household was skipped",
         "isOneOf": null,
         "fields": [
           {
-            "name": "enrollmentId",
-            "description": "Set only for an enrollment with no Household ID, which also has a null householdId",
+            "name": "clientId",
+            "description": null,
             "args": [],
             "type": {
               "kind": "SCALAR",
@@ -55338,13 +55338,17 @@
             "deprecationReason": null
           },
           {
-            "name": "householdId",
+            "name": "enrollmentId",
             "description": null,
             "args": [],
             "type": {
-              "kind": "SCALAR",
-              "name": "ID",
-              "ofType": null
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "ID",
+                "ofType": null
+              }
             },
             "isDeprecated": false,
             "deprecationReason": null
@@ -55361,18 +55365,6 @@
                 "name": "String",
                 "ofType": null
               }
-            },
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
-            "name": "shortHouseholdId",
-            "description": null,
-            "args": [],
-            "type": {
-              "kind": "SCALAR",
-              "name": "String",
-              "ofType": null
             },
             "isDeprecated": false,
             "deprecationReason": null
