@@ -3,7 +3,7 @@ import { SxProps } from '@mui/system';
 import { startCase } from 'lodash-es';
 import React, { ReactNode } from 'react';
 import { useIsMobile } from '@/hooks/useIsMobile';
-import { ConditionType } from '@/modules/admin/components/formRules/NewFormRuleDialog';
+import { ConditionType } from '@/modules/admin/components/formRules/formRuleConditions';
 import FormSelect from '@/modules/form/components/FormSelect';
 import { isPickListOption } from '@/modules/form/types';
 import { PickListOption } from '@/types/gqlTypes';

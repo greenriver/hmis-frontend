@@ -14,6 +14,10 @@ import theme from '@/config/theme';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { BaseFormRule } from '@/modules/admin/components/formRules/FormRule';
 import FormRuleCondition from '@/modules/admin/components/formRules/FormRuleCondition';
+import {
+  availableConditionTypes,
+  ConditionType,
+} from '@/modules/admin/components/formRules/formRuleConditions';
 import FormDialogActionContent from '@/modules/form/components/FormDialogActionContent';
 import FormSelect from '@/modules/form/components/FormSelect';
 import { usePickList } from '@/modules/form/hooks/usePickList';
@@ -41,29 +45,6 @@ export interface RuleCondition {
   conditionType: ConditionType;
   value: string;
 }
-
-export type ConditionType =
-  | 'projectId'
-  | 'projectType'
-  | 'organizationId'
-  | 'projectGroupId'
-  | 'funder'
-  | 'otherFunder'
-  | 'serviceTypeId'
-  | 'serviceCategoryId';
-
-// A Project Group rule can't be combined with these conditions.
-const conflictsWithProjectGroup: ConditionType[] = [
-  'projectId',
-  'organizationId',
-  'projectType',
-  'funder',
-  'otherFunder',
-];
-
-const conditionsConflict = (a: ConditionType, b: ConditionType) =>
-  (a === 'projectGroupId' && conflictsWithProjectGroup.includes(b)) ||
-  (b === 'projectGroupId' && conflictsWithProjectGroup.includes(a));
 
 interface Props {
   open: boolean;
@@ -191,22 +172,12 @@ const NewFormRuleDialog: React.FC<Props> = ({
       { code: 'otherFunder', label: 'Local or Other Funding Source' },
     ];
 
-    // Types not used by another row and not in conflict with another row's type.
-    // Pass the row's own type as `except` to list what that row can switch to.
-    const conditionsAvailableFor = (
-      except?: ConditionType
-    ): ConditionType[] => {
-      const others = ruleConditions
-        .map((condition) => condition.conditionType)
-        .filter((conditionType) => conditionType !== except);
-      return pickList
-        .map((option) => option.code as ConditionType)
-        .filter(
-          (conditionType) =>
-            !others.includes(conditionType) &&
-            !others.some((other) => conditionsConflict(conditionType, other))
-        );
-    };
+    const conditionsAvailableFor = (except?: ConditionType): ConditionType[] =>
+      availableConditionTypes(
+        pickList.map((option) => option.code as ConditionType),
+        ruleConditions.map((condition) => condition.conditionType),
+        except
+      );
 
     return { conditionTypePickList: pickList, conditionsAvailableFor };
   }, [ruleConditions, hasProjectGroups]);
