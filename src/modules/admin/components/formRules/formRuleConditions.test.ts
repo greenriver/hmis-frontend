@@ -40,13 +40,13 @@ describe('availableConditionTypes', () => {
 
 describe('buildFormRuleInput', () => {
   it('maps a project group condition to projectGroupId only, with the client type', () => {
-    const result = buildFormRuleInput(
-      [{ conditionType: 'projectGroupId', value: '7' }],
-      FormRole.Enrollment,
-      DataCollectedAbout.AllClients,
-      'serviceCategoryId',
-      ''
-    );
+    const result = buildFormRuleInput({
+      ruleConditions: [{ conditionType: 'projectGroupId', value: '7' }],
+      formRole: FormRole.Enrollment,
+      dataCollectedAbout: DataCollectedAbout.AllClients,
+      serviceConditionType: 'serviceCategoryId',
+      serviceConditionValue: '',
+    });
     expect(result.projectGroupId).toBe('7');
     expect(result.dataCollectedAbout).toBe(DataCollectedAbout.AllClients);
     expect(result.projectId).toBeUndefined();

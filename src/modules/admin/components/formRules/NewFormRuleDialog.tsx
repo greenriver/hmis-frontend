@@ -75,13 +75,13 @@ const NewFormRuleDialog: React.FC<Props> = ({
   // The form rule input itself is derived from form state
   const rule: FormRuleInput = useMemo(
     () =>
-      buildFormRuleInput(
+      buildFormRuleInput({
         ruleConditions,
         formRole,
         dataCollectedAbout,
         serviceConditionType,
-        serviceConditionValue
-      ),
+        serviceConditionValue,
+      }),
     [
       dataCollectedAbout,
       ruleConditions,

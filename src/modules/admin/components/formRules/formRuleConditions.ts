@@ -45,13 +45,19 @@ export const availableConditionTypes = (
   );
 };
 
-export const buildFormRuleInput = (
-  ruleConditions: { conditionType: ConditionType; value: string }[],
-  formRole: FormRole,
-  dataCollectedAbout: DataCollectedAbout,
-  serviceConditionType: 'serviceCategoryId' | 'serviceTypeId',
-  serviceConditionValue: string
-): FormRuleInput => {
+export const buildFormRuleInput = ({
+  ruleConditions,
+  formRole,
+  dataCollectedAbout,
+  serviceConditionType,
+  serviceConditionValue,
+}: {
+  ruleConditions: { conditionType: ConditionType; value: string }[];
+  formRole: FormRole;
+  dataCollectedAbout: DataCollectedAbout;
+  serviceConditionType: 'serviceCategoryId' | 'serviceTypeId';
+  serviceConditionValue: string;
+}): FormRuleInput => {
   const conditions: Partial<Record<ConditionType, string>> = {};
   ruleConditions.forEach(
     ({ conditionType, value }) => (conditions[conditionType] = value)
