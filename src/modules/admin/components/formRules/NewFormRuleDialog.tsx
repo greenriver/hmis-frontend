@@ -18,6 +18,7 @@ import {
   availableConditionTypes,
   buildFormRuleInput,
   ConditionType,
+  RuleCondition,
 } from '@/modules/admin/components/formRules/formRuleConditions';
 import FormDialogActionContent from '@/modules/form/components/FormDialogActionContent';
 import FormSelect from '@/modules/form/components/FormSelect';
@@ -39,11 +40,6 @@ const dataCollectedAboutPickList =
 
 const projectTypePickList = localResolvePickList('ProjectType');
 const funderPickList = localResolvePickList('FundingSource');
-
-export interface RuleCondition {
-  conditionType: ConditionType;
-  value: string;
-}
 
 interface Props {
   open: boolean;

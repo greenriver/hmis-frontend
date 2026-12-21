@@ -16,6 +16,11 @@ export type ConditionType =
   | 'serviceTypeId'
   | 'serviceCategoryId';
 
+export interface RuleCondition {
+  conditionType: ConditionType;
+  value: string;
+}
+
 // Mirrors Instance#validate_project_group_restrictions and the group one-target
 // check in Mutations::CreateFormRule.
 export const conflictsWithProjectGroup: ConditionType[] = [
@@ -52,7 +57,7 @@ export const buildFormRuleInput = ({
   serviceConditionType,
   serviceConditionValue,
 }: {
-  ruleConditions: { conditionType: ConditionType; value: string }[];
+  ruleConditions: RuleCondition[];
   formRole: FormRole;
   dataCollectedAbout: DataCollectedAbout;
   serviceConditionType: 'serviceCategoryId' | 'serviceTypeId';

@@ -55,4 +55,20 @@ describe('buildFormRuleInput', () => {
     expect(result.funder).toBeUndefined();
     expect(result.otherFunder).toBeUndefined();
   });
+
+  it.each(['serviceCategoryId', 'serviceTypeId'] as const)(
+    'sets %s and omits the client type for a service form',
+    (serviceConditionType) => {
+      const result = buildFormRuleInput({
+        ruleConditions: [{ conditionType: 'projectGroupId', value: '7' }],
+        formRole: FormRole.Service,
+        dataCollectedAbout: DataCollectedAbout.AllClients,
+        serviceConditionType,
+        serviceConditionValue: '3',
+      });
+      expect(result[serviceConditionType]).toBe('3');
+      expect(result.projectGroupId).toBe('7');
+      expect(result).not.toHaveProperty('dataCollectedAbout');
+    }
+  );
 });
