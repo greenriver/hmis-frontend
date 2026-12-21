@@ -1046,6 +1046,7 @@ export const HmisEnums = {
     PROJECTS_SENDING_DIRECT_CE_REFERRALS:
       'Projects that can send direct CE referrals',
     PROJECT_CONFIG_TYPES: 'PROJECT_CONFIG_TYPES',
+    PROJECT_GROUP: 'Project Groups',
     REFERRAL_OUTCOME: 'REFERRAL_OUTCOME',
     RESIDENTIAL_PROJECTS: 'Residential Projects',
     STAFF_ASSIGNMENT_RELATIONSHIPS: 'Staff Assignment Relationships',
