@@ -8,12 +8,13 @@ const allTypes: ConditionType[] = [
   'projectGroupId',
   'funder',
   'otherFunder',
+  'serviceTypeId',
 ];
 
 describe('availableConditionTypes', () => {
-  it('offers no project, organization, project type or funder once a project group is used', () => {
+  it('offers only non-conflicting types once a project group is used', () => {
     const result = availableConditionTypes(allTypes, ['projectGroupId']);
-    expect(result).toEqual([]);
+    expect(result).toEqual(['serviceTypeId']);
   });
 
   it('leaves out project group once project type is used', () => {
