@@ -8,8 +8,8 @@ export type ConditionType =
   | 'serviceTypeId'
   | 'serviceCategoryId';
 
-// Mirrors Hmis::Form::Instance#validate_project_group_restrictions, plus the
-// existing rule that a rule targets one entity (project, organization or group).
+// Mirrors Instance#validate_project_group_restrictions and the group one-target
+// check in Mutations::CreateFormRule.
 export const conflictsWithProjectGroup: ConditionType[] = [
   'projectId',
   'organizationId',
