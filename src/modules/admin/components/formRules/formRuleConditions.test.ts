@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { availableConditionTypes, ConditionType } from './formRuleConditions';
+import {
+  availableConditionTypes,
+  buildFormRuleInput,
+  ConditionType,
+} from './formRuleConditions';
+import { DataCollectedAbout, FormRole } from '@/types/gqlTypes';
 
 const allTypes: ConditionType[] = [
   'projectId',
@@ -12,7 +17,7 @@ const allTypes: ConditionType[] = [
 ];
 
 describe('availableConditionTypes', () => {
-  it('offers only non-conflicting types once a project group is used', () => {
+  it('offers only service type once a project group is used', () => {
     const result = availableConditionTypes(allTypes, ['projectGroupId']);
     expect(result).toEqual(['serviceTypeId']);
   });
@@ -30,5 +35,24 @@ describe('availableConditionTypes', () => {
       'projectGroupId'
     );
     expect(result).toContain('projectGroupId');
+  });
+});
+
+describe('buildFormRuleInput', () => {
+  it('maps a project group condition to projectGroupId only, with the client type', () => {
+    const result = buildFormRuleInput(
+      [{ conditionType: 'projectGroupId', value: '7' }],
+      FormRole.Enrollment,
+      DataCollectedAbout.AllClients,
+      'serviceCategoryId',
+      ''
+    );
+    expect(result.projectGroupId).toBe('7');
+    expect(result.dataCollectedAbout).toBe(DataCollectedAbout.AllClients);
+    expect(result.projectId).toBeUndefined();
+    expect(result.organizationId).toBeUndefined();
+    expect(result.projectType).toBeUndefined();
+    expect(result.funder).toBeUndefined();
+    expect(result.otherFunder).toBeUndefined();
   });
 });
