@@ -5038,6 +5038,14 @@ export const HmisObjectSchemas: GqlSchema[] = [
         name: 'otherFunder',
         type: { kind: 'SCALAR', name: 'String', ofType: null },
       },
+      {
+        name: 'projectGroupId',
+        type: { kind: 'SCALAR', name: 'ID', ofType: null },
+      },
+      {
+        name: 'projectGroupName',
+        type: { kind: 'SCALAR', name: 'String', ofType: null },
+      },
       { name: 'projectId', type: { kind: 'SCALAR', name: 'ID', ofType: null } },
       {
         name: 'projectName',
@@ -9654,6 +9662,10 @@ export const HmisInputObjectSchemas: GqlInputObjectSchema[] = [
       {
         name: 'otherFunder',
         type: { kind: 'SCALAR', name: 'String', ofType: null },
+      },
+      {
+        name: 'projectGroupId',
+        type: { kind: 'SCALAR', name: 'ID', ofType: null },
       },
       { name: 'projectId', type: { kind: 'SCALAR', name: 'ID', ofType: null } },
       {
