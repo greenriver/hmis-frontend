@@ -693,6 +693,7 @@ export const getGlobalFeatureFlagsMock = {
         coordinatedEntryEnabled: true,
         externalReferralsEnabled: false,
         mciIdEnabled: false,
+        clientExternalIdLabels: [],
       },
     },
   },

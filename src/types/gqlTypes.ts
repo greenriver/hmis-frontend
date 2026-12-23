@@ -3670,6 +3670,8 @@ export type ExternalIdentifier = {
 export enum ExternalIdentifierType {
   /** HMIS ID */
   ClientId = 'CLIENT_ID',
+  /** Configured external ID */
+  ExternalId = 'EXTERNAL_ID',
   /** MCI ID */
   MciId = 'MCI_ID',
   /** Personal ID */
@@ -4334,6 +4336,8 @@ export type GlobalFeatureFlags = {
   __typename?: 'GlobalFeatureFlags';
   /** Whether Bulk Void is enabled */
   bulkVoidEnabled: Scalars['Boolean']['output'];
+  /** Labels of the external ID types configured for the current data source */
+  clientExternalIdLabels: Array<Scalars['String']['output']>;
   /** Whether Coordinated Entry is enabled */
   coordinatedEntryEnabled: Scalars['Boolean']['output'];
   /** Whether the ESG Funding Report is enabled */
@@ -44239,6 +44243,7 @@ export type GlobalFeatureFlagFieldsFragment = {
   bulkVoidEnabled: boolean;
   externalReferralsEnabled: boolean;
   mciIdEnabled: boolean;
+  clientExternalIdLabels: Array<string>;
   esgFundingReportEnabled: boolean;
 };
 
@@ -44255,6 +44260,7 @@ export type GetGlobalFeatureFlagsQuery = {
     bulkVoidEnabled: boolean;
     externalReferralsEnabled: boolean;
     mciIdEnabled: boolean;
+    clientExternalIdLabels: Array<string>;
     esgFundingReportEnabled: boolean;
   };
 };
@@ -55610,6 +55616,7 @@ export const GlobalFeatureFlagFieldsFragmentDoc = gql`
     bulkVoidEnabled
     externalReferralsEnabled
     mciIdEnabled
+    clientExternalIdLabels
     esgFundingReportEnabled
   }
 `;

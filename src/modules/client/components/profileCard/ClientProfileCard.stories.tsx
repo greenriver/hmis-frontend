@@ -8,7 +8,7 @@ import {
   getRootPermissionsMock,
   RITA_ACKROYD,
 } from '@/test/__mocks__/requests';
-import { ClientFieldsFragment } from '@/types/gqlTypes';
+import { ClientFieldsFragment, ExternalIdentifierType } from '@/types/gqlTypes';
 
 export default {
   component: ClientProfileCard,
@@ -45,6 +45,29 @@ export const WithRestrictedAccess: Story = {
     client: {
       ...RITA_ACKROYD,
       restricted: true,
+    } as ClientFieldsFragment,
+  },
+};
+
+const externalId = (label: string, identifier: string) => ({
+  __typename: 'ExternalIdentifier' as const,
+  id: `${label}:${identifier}`,
+  identifier,
+  url: null,
+  type: ExternalIdentifierType.ExternalId,
+  label,
+});
+
+export const WithConfiguredExternalIds: Story = {
+  args: {
+    client: {
+      ...RITA_ACKROYD,
+      externalIds: [
+        ...RITA_ACKROYD.externalIds,
+        externalId('Legacy ID (A)', '48481'),
+        externalId('Legacy ID (A)', '48482'),
+        externalId('Legacy ID (B)', '51515'),
+      ],
     } as ClientFieldsFragment,
   },
 };

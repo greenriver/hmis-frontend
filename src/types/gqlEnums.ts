@@ -571,6 +571,7 @@ export const HmisEnums = {
   ExternalFormSubmissionStatus: { new: 'new', reviewed: 'reviewed' },
   ExternalIdentifierType: {
     CLIENT_ID: 'HMIS ID',
+    EXTERNAL_ID: 'Configured external ID',
     MCI_ID: 'MCI ID',
     PERSONAL_ID: 'Personal ID',
     WAREHOUSE_ID: 'Warehouse ID',
