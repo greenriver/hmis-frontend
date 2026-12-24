@@ -46,6 +46,13 @@ describe('getClientSearchText', () => {
     });
   });
 
+  it('keeps `$` sequences in a label literal', () => {
+    expect(
+      getClientSearchText({ mciEnabled: false, externalIdLabels: ['ID $&'] })
+        .placeholder
+    ).toEqual('Search by name, DOB, SSN, Personal ID, or ID $&');
+  });
+
   it('lists MCI ID before external ID labels', () => {
     expect(
       getClientSearchText({

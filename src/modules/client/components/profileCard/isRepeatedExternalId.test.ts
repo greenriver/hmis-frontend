@@ -32,4 +32,13 @@ describe('isRepeatedExternalId', () => {
       ])
     ).toEqual([false, true, false]);
   });
+
+  it('starts a new group when the type changes and the label stays the same', () => {
+    expect(
+      repeatedRows([
+        externalId(ExternalIdentifierType.MciId, 'MCI ID', '1'),
+        externalId(ExternalIdentifierType.ExternalId, 'MCI ID', '2'),
+      ])
+    ).toEqual([false, false]);
+  });
 });
