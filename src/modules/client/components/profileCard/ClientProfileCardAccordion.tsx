@@ -3,6 +3,7 @@ import { Box, Typography } from '@mui/material';
 import ClientAddress from '../ClientAddress';
 import ClientContactPoint from '../ClientContactPoint';
 import ClientProfileCardTextTable from './ClientProfileCardTextTable';
+import { isRepeatedExternalId } from './isRepeatedExternalId';
 import CommonLabelWithSubtitle from '@/components/elements/CommonLabelWithSubtitle';
 import ExternalIdDisplay from '@/components/elements/ExternalIdDisplay';
 import SimpleAccordion from '@/components/elements/SimpleAccordion';
@@ -10,7 +11,7 @@ import { isDataNotCollected } from '@/modules/form/util/formUtil';
 import HmisEnum, { MultiHmisEnum } from '@/modules/hmis/components/HmisEnum';
 import { pronouns } from '@/modules/hmis/hmisUtil';
 import { HmisEnums } from '@/types/gqlEnums';
-import { ClientFieldsFragment } from '@/types/gqlTypes';
+import { ClientFieldsFragment, ExternalIdentifierType } from '@/types/gqlTypes';
 
 interface Props {
   client: ClientFieldsFragment;
@@ -43,17 +44,26 @@ const ClientProfileCardAccordion: React.FC<Props> = ({ client }) => {
             content: (
               <ClientProfileCardTextTable
                 content={client.externalIds.map((externalId, idx) => {
-                  const repeated =
-                    idx > 0 &&
-                    client.externalIds[idx - 1].type === externalId.type;
-                  return [
-                    repeated ? null : (
+                  const heading =
+                    externalId.type === ExternalIdentifierType.ExternalId ? (
+                      <Typography
+                        variant='body2'
+                        component='span'
+                        fontWeight={600}
+                      >
+                        {externalId.label}
+                      </Typography>
+                    ) : (
                       <HmisEnum
                         enumMap={HmisEnums.ExternalIdentifierType}
                         value={externalId.type}
                         fontWeight={600}
                       />
-                    ),
+                    );
+                  return [
+                    isRepeatedExternalId(client.externalIds, idx)
+                      ? null
+                      : heading,
                     <ExternalIdDisplay value={externalId} />,
                   ] as const;
                 })}
