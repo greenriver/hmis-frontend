@@ -13,6 +13,7 @@ import MobileUserMenu from '@/components/layout/nav/MobileUserMenu';
 import ToolbarMenu from '@/components/layout/nav/ToolbarMenu';
 import { scrollToElement } from '@/hooks/useScrollToHash';
 import { useHmisAppSettings } from '@/modules/hmisAppSettings/useHmisAppSettings';
+import MobileHelpMenu from '@/modules/kb/components/MobileHelpMenu';
 
 interface Props {
   window?: () => Window;
@@ -120,6 +121,7 @@ const MobileMenu: React.FC<Props> = ({
       >
         <List disablePadding>
           <ToolbarMenu mobile />
+          <MobileHelpMenu key={pathname} onSelect={onCloseMobileMenu} />
           <MobileUserMenu />
         </List>
       </Box>

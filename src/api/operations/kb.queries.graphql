@@ -1,0 +1,27 @@
+query GetKbTopicEntries($topics: [String!]!) {
+  kbTopic(topics: $topics) {
+    ...KbEntrySummaryFields
+  }
+}
+
+query GetKbCategories {
+  kbCategories {
+    ...KbCategorySummaryFields
+  }
+}
+
+query GetKbSearchResults($query: String!) {
+  kbSearch(query: $query) {
+    ...KbEntrySummaryFields
+  }
+}
+
+# A path under /kb can be either an entry or a top-level category
+query GetKbPage($slug: String!) {
+  kbEntry(slug: $slug) {
+    ...KbEntryFields
+  }
+  kbCategory(path: $slug) {
+    ...KbCategoryFields
+  }
+}

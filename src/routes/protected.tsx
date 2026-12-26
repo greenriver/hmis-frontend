@@ -99,6 +99,8 @@ import HouseholdPage from '@/modules/enrollment/components/pages/HouseholdPage';
 import SentryErrorBoundary from '@/modules/errors/components/SentryErrorBoundary';
 import FormBuilderPage from '@/modules/formBuilder/components/FormBuilderPage';
 import CreateHouseholdPage from '@/modules/household/components/CreateHouseholdPage';
+import KbIndexPage from '@/modules/kb/components/KbIndexPage';
+import KbPage from '@/modules/kb/components/KbPage';
 import AdminReferralDenialsPage from '@/modules/legacyReferrals/components/admin/AdminReferralDenialsPage';
 import AdminReferralPosting from '@/modules/legacyReferrals/components/admin/AdminReferralPosting';
 import ProjectReferralPostingPage from '@/modules/legacyReferrals/components/ProjectReferralPostingPage';
@@ -183,6 +185,9 @@ export const protectedRoutes: RouteNode[] = [
     children: [
       { path: Routes.ALL_PROJECTS, element: <AllProjectsPage /> },
       { path: Routes.USER_DASHBOARD, element: <UserDashboardPage /> },
+      // No permission filter on help pages, because any signed-in user can read them
+      { path: Routes.KB, element: <KbIndexPage /> },
+      { path: Routes.KB_PAGE, element: <KbPage /> },
       // For backwards compat, old '/my-dashboard' redirects to '/dashboard'
       {
         path: Routes.MY_DASHBOARD,

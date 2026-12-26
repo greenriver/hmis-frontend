@@ -98,6 +98,13 @@ describe('matchRoutes against allRoutes', () => {
     });
   });
 
+  it('matches knowledge base paths, keeping the slashes in a slug', () => {
+    expect(matchedPath('/kb')).toBe(Routes.KB);
+    expect(matchedPath('/kb/clients')).toBe(Routes.KB_PAGE);
+    expect(matchedPath('/kb/a/b/c')).toBe(Routes.KB_PAGE);
+    expect(matchedParams('/kb/a/b/c')).toEqual({ '*': 'a/b/c' });
+  });
+
   it('returns no match for an unknown path', () => {
     expect(matchedPath('/not/a/real/route')).toBeUndefined();
   });

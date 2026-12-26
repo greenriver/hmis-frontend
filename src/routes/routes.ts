@@ -19,6 +19,8 @@ export const Routes = {
   USER_DASHBOARD: '/dashboard',
   MY_DASHBOARD: '/my-dashboard', // maintained for backwards compat
   REFERRALS: '/referrals',
+  KB: '/kb',
+  KB_PAGE: '/kb/*', // an entry or a category. Slugs contain slashes
 } as const;
 
 const adminDashboardRoutes = {

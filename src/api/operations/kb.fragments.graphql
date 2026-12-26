@@ -1,0 +1,31 @@
+fragment KbEntrySummaryFields on KbEntry {
+  id
+  title
+  summary
+}
+
+fragment KbEntryFields on KbEntry {
+  ...KbEntrySummaryFields
+  available
+  bodyHtml
+}
+
+fragment KbCategorySummaryFields on KbCategory {
+  id
+  name
+  summary
+}
+
+fragment KbCategoryFields on KbCategory {
+  ...KbCategorySummaryFields
+  entries {
+    ...KbEntrySummaryFields
+  }
+  # One level only. KB filing rules allow two folder levels at most
+  subcategories {
+    ...KbCategorySummaryFields
+    entries {
+      ...KbEntrySummaryFields
+    }
+  }
+}
