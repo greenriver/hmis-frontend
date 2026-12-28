@@ -70,10 +70,7 @@ const SimpleAccordion: React.FC<SimpleAccordionProps> = ({
           >
             {renderHeader(item.header || item.key)}
           </AccordionSummary>
-          <AccordionDetails
-            {...AccordionDetailsProps}
-            id={`${toIdPrefix(item.key)}-content`}
-          >
+          <AccordionDetails {...AccordionDetailsProps}>
             {renderContent(item.content)}
           </AccordionDetails>
         </Accordion>
