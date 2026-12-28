@@ -36,6 +36,7 @@ interface BaseFormRuleProps {
   projectType?: ProjectType;
   projectName?: string;
   organizationName?: string;
+  projectGroupName?: string | null;
   dataCollectedAbout?: DataCollectedAbout;
   funder?: FundingSource;
   otherFunder?: string;
@@ -49,6 +50,7 @@ export const BaseFormRule: React.FC<BaseFormRuleProps> = ({
   projectType,
   projectName,
   organizationName,
+  projectGroupName,
   dataCollectedAbout = DataCollectedAbout.AllClients,
   funder,
   otherFunder,
@@ -71,6 +73,10 @@ export const BaseFormRule: React.FC<BaseFormRuleProps> = ({
     if (organizationName)
       conditions.organization = (
         <FormRuleChip label={`Organization is ${organizationName}`} />
+      );
+    if (projectGroupName)
+      conditions.projectGroup = (
+        <FormRuleChip label={`Project Group is ${projectGroupName}`} />
       );
     if (otherFunder) {
       conditions.otherFunder = (
@@ -150,6 +156,7 @@ export const FormRule: React.FC<FormRuleProps> = ({
       projectName={rule.projectName || undefined}
       projectType={rule.projectType || undefined}
       organizationName={rule.organization?.organizationName}
+      projectGroupName={rule.projectGroupName}
       dataCollectedAbout={rule.dataCollectedAbout || undefined}
       funder={rule.funder || undefined}
       otherFunder={rule.otherFunder || undefined}

@@ -4068,6 +4068,8 @@ export type FormRule = {
   organization?: Maybe<Organization>;
   organizationId?: Maybe<Scalars['ID']['output']>;
   otherFunder?: Maybe<Scalars['String']['output']>;
+  projectGroupId?: Maybe<Scalars['ID']['output']>;
+  projectGroupName?: Maybe<Scalars['String']['output']>;
   projectId?: Maybe<Scalars['ID']['output']>;
   projectName?: Maybe<Scalars['String']['output']>;
   projectType?: Maybe<ProjectType>;
@@ -4089,6 +4091,7 @@ export type FormRuleInput = {
   funder?: InputMaybe<FundingSource>;
   organizationId?: InputMaybe<Scalars['ID']['input']>;
   otherFunder?: InputMaybe<Scalars['String']['input']>;
+  projectGroupId?: InputMaybe<Scalars['ID']['input']>;
   projectId?: InputMaybe<Scalars['ID']['input']>;
   projectType?: InputMaybe<ProjectType>;
   serviceCategoryId?: InputMaybe<Scalars['ID']['input']>;
@@ -5842,6 +5845,8 @@ export enum PickListType {
   /** Projects that can send direct CE referrals */
   ProjectsSendingDirectCeReferrals = 'PROJECTS_SENDING_DIRECT_CE_REFERRALS',
   ProjectConfigTypes = 'PROJECT_CONFIG_TYPES',
+  /** Project Groups */
+  ProjectGroup = 'PROJECT_GROUP',
   ReferralOutcome = 'REFERRAL_OUTCOME',
   /** Residential Projects */
   ResidentialProjects = 'RESIDENTIAL_PROJECTS',
@@ -26975,6 +26980,8 @@ export type FormRuleFieldsFragment = {
   projectType?: ProjectType | null;
   projectId?: string | null;
   projectName?: string | null;
+  projectGroupId?: string | null;
+  projectGroupName?: string | null;
   organizationId?: string | null;
   createdAt: string;
   updatedAt: string;
@@ -27179,6 +27186,8 @@ export type GetFormRulesQuery = {
         projectType?: ProjectType | null;
         projectId?: string | null;
         projectName?: string | null;
+        projectGroupId?: string | null;
+        projectGroupName?: string | null;
         organizationId?: string | null;
         createdAt: string;
         updatedAt: string;
@@ -27267,6 +27276,8 @@ export type CreateFormRuleMutation = {
       projectType?: ProjectType | null;
       projectId?: string | null;
       projectName?: string | null;
+      projectGroupId?: string | null;
+      projectGroupName?: string | null;
       organizationId?: string | null;
       createdAt: string;
       updatedAt: string;
@@ -54974,6 +54985,8 @@ export const FormRuleFieldsFragmentDoc = gql`
     projectType
     projectId
     projectName
+    projectGroupId
+    projectGroupName
     organizationId
     organization {
       ...OrganizationNameFields

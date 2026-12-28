@@ -13,6 +13,8 @@ fragment FormRuleFields on FormRule {
   projectType
   projectId
   projectName
+  projectGroupId
+  projectGroupName
   organizationId
   organization {
     ...OrganizationNameFields

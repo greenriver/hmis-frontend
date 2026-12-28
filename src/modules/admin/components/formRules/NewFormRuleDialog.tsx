@@ -14,6 +14,12 @@ import theme from '@/config/theme';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { BaseFormRule } from '@/modules/admin/components/formRules/FormRule';
 import FormRuleCondition from '@/modules/admin/components/formRules/FormRuleCondition';
+import {
+  availableConditionTypes,
+  buildFormRuleInput,
+  ConditionType,
+  RuleCondition,
+} from '@/modules/admin/components/formRules/formRuleConditions';
 import FormDialogActionContent from '@/modules/form/components/FormDialogActionContent';
 import FormSelect from '@/modules/form/components/FormSelect';
 import { usePickList } from '@/modules/form/hooks/usePickList';
@@ -23,11 +29,9 @@ import {
   DataCollectedAbout,
   FormRole,
   FormRuleInput,
-  FundingSource,
   ItemType,
   PickListOption,
   PickListType,
-  ProjectType,
   useCreateFormRuleMutation,
 } from '@/types/gqlTypes';
 
@@ -36,20 +40,6 @@ const dataCollectedAboutPickList =
 
 const projectTypePickList = localResolvePickList('ProjectType');
 const funderPickList = localResolvePickList('FundingSource');
-
-export interface RuleCondition {
-  conditionType: ConditionType;
-  value: string;
-}
-
-export type ConditionType =
-  | 'projectId'
-  | 'projectType'
-  | 'organizationId'
-  | 'funder'
-  | 'otherFunder'
-  | 'serviceTypeId'
-  | 'serviceCategoryId';
 
 interface Props {
   open: boolean;
@@ -79,33 +69,23 @@ const NewFormRuleDialog: React.FC<Props> = ({
     useState<string>('');
 
   // The form rule input itself is derived from form state
-  const rule: FormRuleInput = useMemo(() => {
-    const conditions: Partial<Record<ConditionType, string>> = {};
-    ruleConditions.forEach(
-      ({ conditionType, value }) => (conditions[conditionType] = value)
-    );
-
-    return {
-      projectId: conditions.projectId,
-      projectType: conditions.projectType as ProjectType,
-      organizationId: conditions.organizationId,
-      funder: conditions.funder as FundingSource,
-      otherFunder: conditions.otherFunder as FundingSource,
-      serviceTypeId: conditions.serviceTypeId,
-      serviceCategoryId: conditions.serviceCategoryId,
-      // Service rules carry the service they collect; every other role carries a
-      // client type instead, which service form resolution would never read.
-      ...(formRole === FormRole.Service
-        ? { [serviceConditionType]: serviceConditionValue }
-        : { dataCollectedAbout }),
-    };
-  }, [
-    dataCollectedAbout,
-    ruleConditions,
-    serviceConditionType,
-    serviceConditionValue,
-    formRole,
-  ]);
+  const rule: FormRuleInput = useMemo(
+    () =>
+      buildFormRuleInput({
+        ruleConditions,
+        formRole,
+        dataCollectedAbout,
+        serviceConditionType,
+        serviceConditionValue,
+      }),
+    [
+      dataCollectedAbout,
+      ruleConditions,
+      serviceConditionType,
+      serviceConditionValue,
+      formRole,
+    ]
+  );
 
   const [validationError, setValidationError] = useState<string>();
 
@@ -155,29 +135,38 @@ const NewFormRuleDialog: React.FC<Props> = ({
     { code: 'serviceCategoryId', label: 'Service Category' },
   ];
 
-  const { conditionTypePickList, conditionsAvailable } = useMemo(() => {
+  const { pickList: projectGroupList } = usePickList({
+    item: {
+      linkId: 'fake',
+      type: ItemType.Choice,
+      pickListReference: PickListType.ProjectGroup,
+    },
+  });
+  const hasProjectGroups = !!projectGroupList && projectGroupList.length > 0;
+
+  const { conditionTypePickList, conditionsAvailableFor } = useMemo(() => {
     const pickList: PickListOption[] = [
       { code: 'projectId', label: 'Project' },
       { code: 'projectType', label: 'Project Type' },
       { code: 'organizationId', label: 'Organization' },
+      ...(hasProjectGroups
+        ? [{ code: 'projectGroupId', label: 'Project Group' }]
+        : []),
       { code: 'funder', label: 'Funding Source' },
       { code: 'otherFunder', label: 'Local or Other Funding Source' },
     ];
 
-    const conditionsAlreadyInUse = ruleConditions.map(
-      (condition) => condition.conditionType
-    );
-    const conditionsAvailable: ConditionType[] = pickList
-      .map((option) => option.code as ConditionType)
-      .filter(
-        (conditionType) => !conditionsAlreadyInUse.includes(conditionType)
+    const conditionsAvailableFor = (except?: ConditionType): ConditionType[] =>
+      availableConditionTypes(
+        pickList.map((option) => option.code as ConditionType),
+        ruleConditions.map((condition) => condition.conditionType),
+        except
       );
 
-    return {
-      conditionTypePickList: pickList,
-      conditionsAvailable,
-    };
-  }, [ruleConditions]);
+    return { conditionTypePickList: pickList, conditionsAvailableFor };
+  }, [ruleConditions, hasProjectGroups]);
+
+  const conditionsAvailable = conditionsAvailableFor();
 
   const { pickList: projectList } = usePickList({
     item: {
@@ -240,6 +229,7 @@ const NewFormRuleDialog: React.FC<Props> = ({
     funder: funderPickList || [],
     otherFunder: otherFunderPickList || [],
     organizationId: orgList || [],
+    projectGroupId: projectGroupList || [],
     projectId: projectList || [],
     serviceTypeId: serviceTypePickList || [],
     serviceCategoryId: serviceCategoryPickList || [],
@@ -254,6 +244,12 @@ const NewFormRuleDialog: React.FC<Props> = ({
     if (!orgList || !rule.organizationId) return;
     return orgList.find((option) => option.code === rule.organizationId)?.label;
   }, [orgList, rule.organizationId]);
+  const projectGroupName = useMemo(() => {
+    if (!projectGroupList || !rule.projectGroupId) return;
+    return projectGroupList.find(
+      (option) => option.code === rule.projectGroupId
+    )?.label;
+  }, [projectGroupList, rule.projectGroupId]);
   const serviceTypeName = useMemo(() => {
     if (!serviceTypePickList || !rule.serviceTypeId) return;
     return serviceTypePickList.find(
@@ -294,6 +290,7 @@ const NewFormRuleDialog: React.FC<Props> = ({
               otherFunder={rule.otherFunder || undefined}
               projectName={projectName || undefined}
               organizationName={organizationName || undefined}
+              projectGroupName={projectGroupName || undefined}
               serviceTypeName={serviceTypeName || undefined}
               serviceCategoryName={serviceCategoryName || undefined}
               formRole={formRole}
@@ -365,6 +362,7 @@ const NewFormRuleDialog: React.FC<Props> = ({
         >
           {ruleConditions.map((condition, index) => {
             const { conditionType, value } = condition;
+            const rowConditionTypes = conditionsAvailableFor(conditionType);
 
             let conditionTypeIndex;
             if (formRole === FormRole.Service) {
@@ -396,9 +394,7 @@ const NewFormRuleDialog: React.FC<Props> = ({
                   conditionType={conditionType}
                   conditionTypePickList={conditionTypePickList.filter(
                     (option) =>
-                      conditionsAvailable.includes(
-                        option.code as ConditionType
-                      ) || option.code === conditionType
+                      rowConditionTypes.includes(option.code as ConditionType)
                   )}
                   setConditionType={(newConditionType: ConditionType) => {
                     setRuleConditions(
