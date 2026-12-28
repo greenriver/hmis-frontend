@@ -141,7 +141,7 @@ export const RITA_ACKROYD = {
       identifier: '999',
       url: null,
       type: ExternalIdentifierType.ClientId,
-      label: 'Client ID',
+      label: 'HMIS ID',
       __typename: 'ExternalIdentifier',
     },
     {

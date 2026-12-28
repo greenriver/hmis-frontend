@@ -11,7 +11,7 @@ import { isDataNotCollected } from '@/modules/form/util/formUtil';
 import HmisEnum, { MultiHmisEnum } from '@/modules/hmis/components/HmisEnum';
 import { pronouns } from '@/modules/hmis/hmisUtil';
 import { HmisEnums } from '@/types/gqlEnums';
-import { ClientFieldsFragment, ExternalIdentifierType } from '@/types/gqlTypes';
+import { ClientFieldsFragment } from '@/types/gqlTypes';
 
 interface Props {
   client: ClientFieldsFragment;
@@ -44,26 +44,10 @@ const ClientProfileCardAccordion: React.FC<Props> = ({ client }) => {
             content: (
               <ClientProfileCardTextTable
                 content={client.externalIds.map((externalId, idx) => {
-                  const heading =
-                    externalId.type === ExternalIdentifierType.ExternalId ? (
-                      <Typography
-                        variant='body2'
-                        component='span'
-                        fontWeight={600}
-                      >
-                        {externalId.label}
-                      </Typography>
-                    ) : (
-                      <HmisEnum
-                        enumMap={HmisEnums.ExternalIdentifierType}
-                        value={externalId.type}
-                        fontWeight={600}
-                      />
-                    );
                   return [
                     isRepeatedExternalId(client.externalIds, idx)
                       ? null
-                      : heading,
+                      : externalId.label,
                     <ExternalIdDisplay value={externalId} />,
                   ] as const;
                 })}

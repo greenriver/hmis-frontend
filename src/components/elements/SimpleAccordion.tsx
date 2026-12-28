@@ -24,6 +24,9 @@ export type SimpleAccordionProps = {
   AccordionDetailsProps?: AccordionDetailsProps;
 };
 
+// aria-controls is a space-separated list of ids, so an id can't contain spaces
+const toIdPrefix = (key: string) => key.replace(/\s+/g, '-');
+
 const SimpleAccordion: React.FC<SimpleAccordionProps> = ({
   items,
   renderHeader = (content) => <Typography>{content}</Typography>,
@@ -62,14 +65,14 @@ const SimpleAccordion: React.FC<SimpleAccordionProps> = ({
               },
             }}
             {...AccordionSummaryProps}
-            aria-controls={`${item.key}-content`}
-            id={`${item.key}-header`}
+            aria-controls={`${toIdPrefix(item.key)}-content`}
+            id={`${toIdPrefix(item.key)}-header`}
           >
             {renderHeader(item.header || item.key)}
           </AccordionSummary>
           <AccordionDetails
             {...AccordionDetailsProps}
-            id={`${item.key}-content`}
+            id={`${toIdPrefix(item.key)}-content`}
           >
             {renderContent(item.content)}
           </AccordionDetails>
