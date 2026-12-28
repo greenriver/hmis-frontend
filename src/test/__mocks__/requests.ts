@@ -689,6 +689,7 @@ export const getGlobalFeatureFlagsMock = {
   result: {
     data: {
       globalFeatureFlags: {
+        __typename: 'GlobalFeatureFlags',
         id: '1',
         coordinatedEntryEnabled: true,
         externalReferralsEnabled: false,
