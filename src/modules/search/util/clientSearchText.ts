@@ -1,6 +1,7 @@
 interface Args {
   mciEnabled: boolean;
   externalIdLabels: string[];
+  additionalFields?: string[];
 }
 
 // NOTE: we should use translations for variations (like adding MCI ID) but its not set up yet for multiple envs
@@ -14,8 +15,13 @@ const defaultHelper =
 export const getClientSearchText = ({
   mciEnabled,
   externalIdLabels,
+  additionalFields = [],
 }: Args): { placeholder: string; helper: string } => {
-  const extraIds = [...(mciEnabled ? ['MCI ID'] : []), ...externalIdLabels];
+  const extraIds = [
+    ...(mciEnabled ? ['MCI ID'] : []),
+    ...externalIdLabels,
+    ...additionalFields,
+  ];
 
   const withExtraIds = (text: string) => {
     if (extraIds.length === 0) return text;

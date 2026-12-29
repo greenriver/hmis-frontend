@@ -7,11 +7,13 @@ import {
   EnrollmentIcon,
 } from '@/components/elements/SemanticIcons';
 import useDebouncedState from '@/hooks/useDebouncedState';
+import { useGlobalFeatureFlags } from '@/hooks/useGlobalFeatureFlags';
 import useSafeParams from '@/hooks/useSafeParams';
 import ClientAccessSummaryTable from '@/modules/admin/components/users/ClientAccessSummaryTable';
 import EnrollmentAccessSummaryTable from '@/modules/admin/components/users/EnrollmentAccessSummaryTable';
 import ClientTextSearchInput from '@/modules/search/components/ClientTextSearchInput';
 import CommonSearchInput from '@/modules/search/components/CommonSearchInput';
+import { getClientSearchText } from '@/modules/search/util/clientSearchText';
 import { AdminDashboardRoutes } from '@/routes/routes';
 
 export type AccessEntityType = 'clients' | 'enrollments';
@@ -34,6 +36,13 @@ interface Props {
 const UserAccessHistory = ({ accessEntityType }: Props) => {
   const { userId } = useSafeParams() as { userId: string };
   const [search, setSearch, debouncedSearch] = useDebouncedState<string>('');
+
+  const { globalFeatureFlags } = useGlobalFeatureFlags();
+  const { placeholder: enrollmentSearchPlaceholder } = getClientSearchText({
+    mciEnabled: !!globalFeatureFlags?.mciIdEnabled,
+    externalIdLabels: globalFeatureFlags?.clientExternalIdLabels || [],
+    additionalFields: ['Enrollment ID'],
+  });
 
   const navigate = useNavigate();
 
@@ -100,7 +109,7 @@ const UserAccessHistory = ({ accessEntityType }: Props) => {
               <CommonSearchInput
                 label='Search enrollment access'
                 name='searchEnrollments'
-                placeholder='Search by name, DOB, SSN, Personal ID, MCI ID, or Enrollment ID'
+                placeholder={enrollmentSearchPlaceholder}
                 value={search}
                 onChange={setSearch}
                 fullWidth

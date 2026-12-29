@@ -63,4 +63,26 @@ describe('getClientSearchText', () => {
       'Search by name, DOB, SSN, Personal ID, MCI ID, or Legacy ID (A)'
     );
   });
+
+  it('lists additional fields after MCI ID and external ID labels', () => {
+    expect(
+      getClientSearchText({
+        mciEnabled: true,
+        externalIdLabels: ['Legacy ID (A)'],
+        additionalFields: ['Enrollment ID'],
+      }).placeholder
+    ).toEqual(
+      'Search by name, DOB, SSN, Personal ID, MCI ID, Legacy ID (A), or Enrollment ID'
+    );
+  });
+
+  it('leaves out MCI ID when MCI is disabled and there are additional fields', () => {
+    expect(
+      getClientSearchText({
+        mciEnabled: false,
+        externalIdLabels: [],
+        additionalFields: ['Enrollment ID'],
+      }).placeholder
+    ).toEqual('Search by name, DOB, SSN, Personal ID, or Enrollment ID');
+  });
 });
