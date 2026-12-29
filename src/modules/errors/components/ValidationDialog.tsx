@@ -48,7 +48,7 @@ const WarningAccordion = ({
       AccordionDetailsProps={{ sx: { px: 0, pb: 0 } }}
       items={Object.keys(warningsByRecordId).map((id) => {
         return {
-          key: sectionLabels[id] || 'other',
+          key: id,
           header: (
             <Stack
               direction='row'
