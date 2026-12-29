@@ -4777,6 +4777,31 @@ export type JoinHouseholdPayload = {
   receivingHousehold: Household;
 };
 
+/** Knowledge base folder that leads to at least one listed entry */
+export type KbCategory = {
+  __typename?: 'KbCategory';
+  /** Listed entries directly in this folder */
+  entries: Array<KbEntry>;
+  /** The folder path */
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  subcategories: Array<KbCategory>;
+  summary?: Maybe<Scalars['String']['output']>;
+};
+
+/** Knowledge base entry: user help, readable by any signed-in user */
+export type KbEntry = {
+  __typename?: 'KbEntry';
+  /** False when this installation does not have a feature that the entry requires */
+  available: Scalars['Boolean']['output'];
+  /** The entry as sanitized HTML. Links to other entries go to /kb/<slug> */
+  bodyHtml: Scalars['String']['output'];
+  /** The slug, which is also the path of the entry under /kb */
+  id: Scalars['ID']['output'];
+  summary: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+};
+
 export type KeyValue = {
   __typename?: 'KeyValue';
   key: Scalars['String']['output'];
@@ -7091,6 +7116,16 @@ export type Query = {
   householdAssessments?: Maybe<Array<Assessment>>;
   /** Inventory lookup */
   inventory?: Maybe<Inventory>;
+  /** Top-level knowledge base categories, in display order */
+  kbCategories: Array<KbCategory>;
+  /** Top-level knowledge base category. Null if it is unknown or has no listed entries */
+  kbCategory?: Maybe<KbCategory>;
+  /** Knowledge base entry by slug, including entries that are not listed. Null if unknown */
+  kbEntry?: Maybe<KbEntry>;
+  /** Listed knowledge base entries that match the text, best match first */
+  kbSearch: Array<KbEntry>;
+  /** Listed knowledge base entries for the topics, in topic order. Unknown topics match nothing */
+  kbTopic: Array<KbEntry>;
   mergeAuditHistory: MergeAuditEventsPaginated;
   mergeCandidates: ClientMergeCandidatesPaginated;
   /** Organization lookup */
@@ -7280,6 +7315,22 @@ export type QueryHouseholdAssessmentsArgs = {
 
 export type QueryInventoryArgs = {
   id: Scalars['ID']['input'];
+};
+
+export type QueryKbCategoryArgs = {
+  path: Scalars['String']['input'];
+};
+
+export type QueryKbEntryArgs = {
+  slug: Scalars['String']['input'];
+};
+
+export type QueryKbSearchArgs = {
+  query: Scalars['String']['input'];
+};
+
+export type QueryKbTopicArgs = {
+  topics: Array<Scalars['String']['input']>;
 };
 
 export type QueryMergeAuditHistoryArgs = {
@@ -45204,6 +45255,134 @@ export type InventoryFieldsFragment = {
   }>;
 };
 
+export type KbEntrySummaryFieldsFragment = {
+  __typename?: 'KbEntry';
+  id: string;
+  title: string;
+  summary: string;
+};
+
+export type KbEntryFieldsFragment = {
+  __typename?: 'KbEntry';
+  available: boolean;
+  bodyHtml: string;
+  id: string;
+  title: string;
+  summary: string;
+};
+
+export type KbCategorySummaryFieldsFragment = {
+  __typename?: 'KbCategory';
+  id: string;
+  name: string;
+  summary?: string | null;
+};
+
+export type KbCategoryFieldsFragment = {
+  __typename?: 'KbCategory';
+  id: string;
+  name: string;
+  summary?: string | null;
+  entries: Array<{
+    __typename?: 'KbEntry';
+    id: string;
+    title: string;
+    summary: string;
+  }>;
+  subcategories: Array<{
+    __typename?: 'KbCategory';
+    id: string;
+    name: string;
+    summary?: string | null;
+    entries: Array<{
+      __typename?: 'KbEntry';
+      id: string;
+      title: string;
+      summary: string;
+    }>;
+  }>;
+};
+
+export type GetKbTopicEntriesQueryVariables = Exact<{
+  topics: Array<Scalars['String']['input']> | Scalars['String']['input'];
+}>;
+
+export type GetKbTopicEntriesQuery = {
+  __typename?: 'Query';
+  kbTopic: Array<{
+    __typename?: 'KbEntry';
+    id: string;
+    title: string;
+    summary: string;
+  }>;
+};
+
+export type GetKbCategoriesQueryVariables = Exact<{ [key: string]: never }>;
+
+export type GetKbCategoriesQuery = {
+  __typename?: 'Query';
+  kbCategories: Array<{
+    __typename?: 'KbCategory';
+    id: string;
+    name: string;
+    summary?: string | null;
+  }>;
+};
+
+export type GetKbSearchResultsQueryVariables = Exact<{
+  query: Scalars['String']['input'];
+}>;
+
+export type GetKbSearchResultsQuery = {
+  __typename?: 'Query';
+  kbSearch: Array<{
+    __typename?: 'KbEntry';
+    id: string;
+    title: string;
+    summary: string;
+  }>;
+};
+
+export type GetKbPageQueryVariables = Exact<{
+  slug: Scalars['String']['input'];
+}>;
+
+export type GetKbPageQuery = {
+  __typename?: 'Query';
+  kbEntry?: {
+    __typename?: 'KbEntry';
+    available: boolean;
+    bodyHtml: string;
+    id: string;
+    title: string;
+    summary: string;
+  } | null;
+  kbCategory?: {
+    __typename?: 'KbCategory';
+    id: string;
+    name: string;
+    summary?: string | null;
+    entries: Array<{
+      __typename?: 'KbEntry';
+      id: string;
+      title: string;
+      summary: string;
+    }>;
+    subcategories: Array<{
+      __typename?: 'KbCategory';
+      id: string;
+      name: string;
+      summary?: string | null;
+      entries: Array<{
+        __typename?: 'KbEntry';
+        id: string;
+        title: string;
+        summary: string;
+      }>;
+    }>;
+  } | null;
+};
+
 export type MciMatchFieldsFragment = {
   __typename?: 'MciClearanceMatch';
   id: string;
@@ -55710,6 +55889,44 @@ export const InventoryFieldsFragmentDoc = gql`
   }
   ${UserFieldsFragmentDoc}
   ${CustomDataElementFieldsFragmentDoc}
+`;
+export const KbEntrySummaryFieldsFragmentDoc = gql`
+  fragment KbEntrySummaryFields on KbEntry {
+    id
+    title
+    summary
+  }
+`;
+export const KbEntryFieldsFragmentDoc = gql`
+  fragment KbEntryFields on KbEntry {
+    ...KbEntrySummaryFields
+    available
+    bodyHtml
+  }
+  ${KbEntrySummaryFieldsFragmentDoc}
+`;
+export const KbCategorySummaryFieldsFragmentDoc = gql`
+  fragment KbCategorySummaryFields on KbCategory {
+    id
+    name
+    summary
+  }
+`;
+export const KbCategoryFieldsFragmentDoc = gql`
+  fragment KbCategoryFields on KbCategory {
+    ...KbCategorySummaryFields
+    entries {
+      ...KbEntrySummaryFields
+    }
+    subcategories {
+      ...KbCategorySummaryFields
+      entries {
+        ...KbEntrySummaryFields
+      }
+    }
+  }
+  ${KbCategorySummaryFieldsFragmentDoc}
+  ${KbEntrySummaryFieldsFragmentDoc}
 `;
 export const MciMatchFieldsFragmentDoc = gql`
   fragment MciMatchFields on MciClearanceMatch {
@@ -70669,6 +70886,407 @@ export type UpdateRelationshipToHoHMutationResult =
 export type UpdateRelationshipToHoHMutationOptions = Apollo.BaseMutationOptions<
   UpdateRelationshipToHoHMutation,
   UpdateRelationshipToHoHMutationVariables
+>;
+export const GetKbTopicEntriesDocument = gql`
+  query GetKbTopicEntries($topics: [String!]!) {
+    kbTopic(topics: $topics) {
+      ...KbEntrySummaryFields
+    }
+  }
+  ${KbEntrySummaryFieldsFragmentDoc}
+`;
+
+/**
+ * __useGetKbTopicEntriesQuery__
+ *
+ * To run a query within a React component, call `useGetKbTopicEntriesQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetKbTopicEntriesQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetKbTopicEntriesQuery({
+ *   variables: {
+ *      topics: // value for 'topics'
+ *   },
+ * });
+ */
+export function useGetKbTopicEntriesQuery(
+  baseOptions: Apollo.QueryHookOptions<
+    GetKbTopicEntriesQuery,
+    GetKbTopicEntriesQueryVariables
+  > &
+    (
+      | { variables: GetKbTopicEntriesQueryVariables; skip?: boolean }
+      | { skip: boolean }
+    )
+) {
+  const options = { ...defaultOptions, ...baseOptions };
+  return Apollo.useQuery<
+    GetKbTopicEntriesQuery,
+    GetKbTopicEntriesQueryVariables
+  >(GetKbTopicEntriesDocument, options);
+}
+export function useGetKbTopicEntriesLazyQuery(
+  baseOptions?: Apollo.LazyQueryHookOptions<
+    GetKbTopicEntriesQuery,
+    GetKbTopicEntriesQueryVariables
+  >
+) {
+  const options = { ...defaultOptions, ...baseOptions };
+  return Apollo.useLazyQuery<
+    GetKbTopicEntriesQuery,
+    GetKbTopicEntriesQueryVariables
+  >(GetKbTopicEntriesDocument, options);
+}
+// @ts-ignore
+export function useGetKbTopicEntriesSuspenseQuery(
+  baseOptions?: Apollo.SuspenseQueryHookOptions<
+    GetKbTopicEntriesQuery,
+    GetKbTopicEntriesQueryVariables
+  >
+): Apollo.UseSuspenseQueryResult<
+  GetKbTopicEntriesQuery,
+  GetKbTopicEntriesQueryVariables
+>;
+export function useGetKbTopicEntriesSuspenseQuery(
+  baseOptions?:
+    | Apollo.SkipToken
+    | Apollo.SuspenseQueryHookOptions<
+        GetKbTopicEntriesQuery,
+        GetKbTopicEntriesQueryVariables
+      >
+): Apollo.UseSuspenseQueryResult<
+  GetKbTopicEntriesQuery | undefined,
+  GetKbTopicEntriesQueryVariables
+>;
+export function useGetKbTopicEntriesSuspenseQuery(
+  baseOptions?:
+    | Apollo.SkipToken
+    | Apollo.SuspenseQueryHookOptions<
+        GetKbTopicEntriesQuery,
+        GetKbTopicEntriesQueryVariables
+      >
+) {
+  const options =
+    baseOptions === Apollo.skipToken
+      ? baseOptions
+      : { ...defaultOptions, ...baseOptions };
+  return Apollo.useSuspenseQuery<
+    GetKbTopicEntriesQuery,
+    GetKbTopicEntriesQueryVariables
+  >(GetKbTopicEntriesDocument, options);
+}
+export type GetKbTopicEntriesQueryHookResult = ReturnType<
+  typeof useGetKbTopicEntriesQuery
+>;
+export type GetKbTopicEntriesLazyQueryHookResult = ReturnType<
+  typeof useGetKbTopicEntriesLazyQuery
+>;
+export type GetKbTopicEntriesSuspenseQueryHookResult = ReturnType<
+  typeof useGetKbTopicEntriesSuspenseQuery
+>;
+export type GetKbTopicEntriesQueryResult = Apollo.QueryResult<
+  GetKbTopicEntriesQuery,
+  GetKbTopicEntriesQueryVariables
+>;
+export const GetKbCategoriesDocument = gql`
+  query GetKbCategories {
+    kbCategories {
+      ...KbCategorySummaryFields
+    }
+  }
+  ${KbCategorySummaryFieldsFragmentDoc}
+`;
+
+/**
+ * __useGetKbCategoriesQuery__
+ *
+ * To run a query within a React component, call `useGetKbCategoriesQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetKbCategoriesQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetKbCategoriesQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useGetKbCategoriesQuery(
+  baseOptions?: Apollo.QueryHookOptions<
+    GetKbCategoriesQuery,
+    GetKbCategoriesQueryVariables
+  >
+) {
+  const options = { ...defaultOptions, ...baseOptions };
+  return Apollo.useQuery<GetKbCategoriesQuery, GetKbCategoriesQueryVariables>(
+    GetKbCategoriesDocument,
+    options
+  );
+}
+export function useGetKbCategoriesLazyQuery(
+  baseOptions?: Apollo.LazyQueryHookOptions<
+    GetKbCategoriesQuery,
+    GetKbCategoriesQueryVariables
+  >
+) {
+  const options = { ...defaultOptions, ...baseOptions };
+  return Apollo.useLazyQuery<
+    GetKbCategoriesQuery,
+    GetKbCategoriesQueryVariables
+  >(GetKbCategoriesDocument, options);
+}
+// @ts-ignore
+export function useGetKbCategoriesSuspenseQuery(
+  baseOptions?: Apollo.SuspenseQueryHookOptions<
+    GetKbCategoriesQuery,
+    GetKbCategoriesQueryVariables
+  >
+): Apollo.UseSuspenseQueryResult<
+  GetKbCategoriesQuery,
+  GetKbCategoriesQueryVariables
+>;
+export function useGetKbCategoriesSuspenseQuery(
+  baseOptions?:
+    | Apollo.SkipToken
+    | Apollo.SuspenseQueryHookOptions<
+        GetKbCategoriesQuery,
+        GetKbCategoriesQueryVariables
+      >
+): Apollo.UseSuspenseQueryResult<
+  GetKbCategoriesQuery | undefined,
+  GetKbCategoriesQueryVariables
+>;
+export function useGetKbCategoriesSuspenseQuery(
+  baseOptions?:
+    | Apollo.SkipToken
+    | Apollo.SuspenseQueryHookOptions<
+        GetKbCategoriesQuery,
+        GetKbCategoriesQueryVariables
+      >
+) {
+  const options =
+    baseOptions === Apollo.skipToken
+      ? baseOptions
+      : { ...defaultOptions, ...baseOptions };
+  return Apollo.useSuspenseQuery<
+    GetKbCategoriesQuery,
+    GetKbCategoriesQueryVariables
+  >(GetKbCategoriesDocument, options);
+}
+export type GetKbCategoriesQueryHookResult = ReturnType<
+  typeof useGetKbCategoriesQuery
+>;
+export type GetKbCategoriesLazyQueryHookResult = ReturnType<
+  typeof useGetKbCategoriesLazyQuery
+>;
+export type GetKbCategoriesSuspenseQueryHookResult = ReturnType<
+  typeof useGetKbCategoriesSuspenseQuery
+>;
+export type GetKbCategoriesQueryResult = Apollo.QueryResult<
+  GetKbCategoriesQuery,
+  GetKbCategoriesQueryVariables
+>;
+export const GetKbSearchResultsDocument = gql`
+  query GetKbSearchResults($query: String!) {
+    kbSearch(query: $query) {
+      ...KbEntrySummaryFields
+    }
+  }
+  ${KbEntrySummaryFieldsFragmentDoc}
+`;
+
+/**
+ * __useGetKbSearchResultsQuery__
+ *
+ * To run a query within a React component, call `useGetKbSearchResultsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetKbSearchResultsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetKbSearchResultsQuery({
+ *   variables: {
+ *      query: // value for 'query'
+ *   },
+ * });
+ */
+export function useGetKbSearchResultsQuery(
+  baseOptions: Apollo.QueryHookOptions<
+    GetKbSearchResultsQuery,
+    GetKbSearchResultsQueryVariables
+  > &
+    (
+      | { variables: GetKbSearchResultsQueryVariables; skip?: boolean }
+      | { skip: boolean }
+    )
+) {
+  const options = { ...defaultOptions, ...baseOptions };
+  return Apollo.useQuery<
+    GetKbSearchResultsQuery,
+    GetKbSearchResultsQueryVariables
+  >(GetKbSearchResultsDocument, options);
+}
+export function useGetKbSearchResultsLazyQuery(
+  baseOptions?: Apollo.LazyQueryHookOptions<
+    GetKbSearchResultsQuery,
+    GetKbSearchResultsQueryVariables
+  >
+) {
+  const options = { ...defaultOptions, ...baseOptions };
+  return Apollo.useLazyQuery<
+    GetKbSearchResultsQuery,
+    GetKbSearchResultsQueryVariables
+  >(GetKbSearchResultsDocument, options);
+}
+// @ts-ignore
+export function useGetKbSearchResultsSuspenseQuery(
+  baseOptions?: Apollo.SuspenseQueryHookOptions<
+    GetKbSearchResultsQuery,
+    GetKbSearchResultsQueryVariables
+  >
+): Apollo.UseSuspenseQueryResult<
+  GetKbSearchResultsQuery,
+  GetKbSearchResultsQueryVariables
+>;
+export function useGetKbSearchResultsSuspenseQuery(
+  baseOptions?:
+    | Apollo.SkipToken
+    | Apollo.SuspenseQueryHookOptions<
+        GetKbSearchResultsQuery,
+        GetKbSearchResultsQueryVariables
+      >
+): Apollo.UseSuspenseQueryResult<
+  GetKbSearchResultsQuery | undefined,
+  GetKbSearchResultsQueryVariables
+>;
+export function useGetKbSearchResultsSuspenseQuery(
+  baseOptions?:
+    | Apollo.SkipToken
+    | Apollo.SuspenseQueryHookOptions<
+        GetKbSearchResultsQuery,
+        GetKbSearchResultsQueryVariables
+      >
+) {
+  const options =
+    baseOptions === Apollo.skipToken
+      ? baseOptions
+      : { ...defaultOptions, ...baseOptions };
+  return Apollo.useSuspenseQuery<
+    GetKbSearchResultsQuery,
+    GetKbSearchResultsQueryVariables
+  >(GetKbSearchResultsDocument, options);
+}
+export type GetKbSearchResultsQueryHookResult = ReturnType<
+  typeof useGetKbSearchResultsQuery
+>;
+export type GetKbSearchResultsLazyQueryHookResult = ReturnType<
+  typeof useGetKbSearchResultsLazyQuery
+>;
+export type GetKbSearchResultsSuspenseQueryHookResult = ReturnType<
+  typeof useGetKbSearchResultsSuspenseQuery
+>;
+export type GetKbSearchResultsQueryResult = Apollo.QueryResult<
+  GetKbSearchResultsQuery,
+  GetKbSearchResultsQueryVariables
+>;
+export const GetKbPageDocument = gql`
+  query GetKbPage($slug: String!) {
+    kbEntry(slug: $slug) {
+      ...KbEntryFields
+    }
+    kbCategory(path: $slug) {
+      ...KbCategoryFields
+    }
+  }
+  ${KbEntryFieldsFragmentDoc}
+  ${KbCategoryFieldsFragmentDoc}
+`;
+
+/**
+ * __useGetKbPageQuery__
+ *
+ * To run a query within a React component, call `useGetKbPageQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetKbPageQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetKbPageQuery({
+ *   variables: {
+ *      slug: // value for 'slug'
+ *   },
+ * });
+ */
+export function useGetKbPageQuery(
+  baseOptions: Apollo.QueryHookOptions<
+    GetKbPageQuery,
+    GetKbPageQueryVariables
+  > &
+    ({ variables: GetKbPageQueryVariables; skip?: boolean } | { skip: boolean })
+) {
+  const options = { ...defaultOptions, ...baseOptions };
+  return Apollo.useQuery<GetKbPageQuery, GetKbPageQueryVariables>(
+    GetKbPageDocument,
+    options
+  );
+}
+export function useGetKbPageLazyQuery(
+  baseOptions?: Apollo.LazyQueryHookOptions<
+    GetKbPageQuery,
+    GetKbPageQueryVariables
+  >
+) {
+  const options = { ...defaultOptions, ...baseOptions };
+  return Apollo.useLazyQuery<GetKbPageQuery, GetKbPageQueryVariables>(
+    GetKbPageDocument,
+    options
+  );
+}
+// @ts-ignore
+export function useGetKbPageSuspenseQuery(
+  baseOptions?: Apollo.SuspenseQueryHookOptions<
+    GetKbPageQuery,
+    GetKbPageQueryVariables
+  >
+): Apollo.UseSuspenseQueryResult<GetKbPageQuery, GetKbPageQueryVariables>;
+export function useGetKbPageSuspenseQuery(
+  baseOptions?:
+    | Apollo.SkipToken
+    | Apollo.SuspenseQueryHookOptions<GetKbPageQuery, GetKbPageQueryVariables>
+): Apollo.UseSuspenseQueryResult<
+  GetKbPageQuery | undefined,
+  GetKbPageQueryVariables
+>;
+export function useGetKbPageSuspenseQuery(
+  baseOptions?:
+    | Apollo.SkipToken
+    | Apollo.SuspenseQueryHookOptions<GetKbPageQuery, GetKbPageQueryVariables>
+) {
+  const options =
+    baseOptions === Apollo.skipToken
+      ? baseOptions
+      : { ...defaultOptions, ...baseOptions };
+  return Apollo.useSuspenseQuery<GetKbPageQuery, GetKbPageQueryVariables>(
+    GetKbPageDocument,
+    options
+  );
+}
+export type GetKbPageQueryHookResult = ReturnType<typeof useGetKbPageQuery>;
+export type GetKbPageLazyQueryHookResult = ReturnType<
+  typeof useGetKbPageLazyQuery
+>;
+export type GetKbPageSuspenseQueryHookResult = ReturnType<
+  typeof useGetKbPageSuspenseQuery
+>;
+export type GetKbPageQueryResult = Apollo.QueryResult<
+  GetKbPageQuery,
+  GetKbPageQueryVariables
 >;
 export const ClearMciDocument = gql`
   mutation ClearMci($input: ClearMciInput!) {

@@ -23,6 +23,7 @@ import { useGlobalFeatureFlags } from '@/hooks/useGlobalFeatureFlags';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import useIsPrintView from '@/hooks/useIsPrintView';
 import { useHmisAppSettings } from '@/modules/hmisAppSettings/useHmisAppSettings';
+import HelpMenu from '@/modules/kb/components/HelpMenu';
 import OmniSearch from '@/modules/search/components/OmniSearch';
 import {
   useGetRootPermissionsQuery,
@@ -143,6 +144,7 @@ const MainLayout: React.FC<Props> = ({ mobileMenuContext, children }) => {
               spacing={{ md: 0.5, lg: 2 }}
             >
               <ToolbarMenu />
+              <HelpMenu />
               <OmniSearch />
               <UserMenu />
             </Stack>

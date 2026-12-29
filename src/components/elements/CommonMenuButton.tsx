@@ -5,6 +5,7 @@ import {
   Divider,
   IconButton,
   ListItemIcon,
+  ListSubheader,
   Menu,
   MenuItem,
   MenuProps,
@@ -12,7 +13,7 @@ import {
   Stack,
   Typography,
 } from '@mui/material';
-import { ComponentType, ReactNode, useState } from 'react';
+import { ComponentType, ReactNode, useId, useState } from 'react';
 import { To } from 'react-router';
 
 import RouterLink from './RouterLink';
@@ -26,6 +27,7 @@ export type CommonMenuItem = {
   to?: To;
   onClick?: VoidFunction;
   divider?: boolean;
+  groupLabel?: boolean; // show the title as a label for the items after it
   disabled?: boolean;
   disabledReason?: string;
   helperText?: string;
@@ -40,6 +42,7 @@ interface Props {
   iconButton?: boolean; // use an icon button instead of a text button
   MenuProps?: Omit<MenuProps, 'open'>;
   ButtonProps?: ButtonProps;
+  onOpen?: VoidFunction;
 }
 
 const CommonMenuButton = ({
@@ -48,13 +51,16 @@ const CommonMenuButton = ({
   iconButton,
   MenuProps,
   ButtonProps,
+  onOpen,
 }: Props) => {
+  const id = useId();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
     event.stopPropagation();
     setAnchorEl(event.currentTarget);
+    if (onOpen) onOpen();
   };
   const handleClose = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
@@ -66,12 +72,15 @@ const CommonMenuButton = ({
 
   const { MenuListProps, ...menuProps } = MenuProps || {};
 
+  const buttonId = buttonProps.id || `${id}-button`;
+  const menuId = menuProps.id || `${id}-menu`;
+
   return (
     <>
       {iconButton ? (
         <IconButton
-          id='menu-button'
-          aria-controls={open ? 'basic-menu' : undefined}
+          id={buttonId}
+          aria-controls={open ? menuId : undefined}
           aria-haspopup='true'
           aria-expanded={open ? 'true' : undefined}
           onClick={handleClick}
@@ -81,8 +90,8 @@ const CommonMenuButton = ({
         </IconButton>
       ) : (
         <Button
-          id='menu-button'
-          aria-controls={open ? 'basic-menu' : undefined}
+          id={buttonId}
+          aria-controls={open ? menuId : undefined}
           aria-haspopup='true'
           aria-expanded={open ? 'true' : undefined}
           onClick={handleClick}
@@ -96,12 +105,12 @@ const CommonMenuButton = ({
       )}
 
       <Menu
-        id='basic-menu'
+        id={menuId}
         anchorEl={anchorEl}
         open={open}
         onClose={handleClose}
         MenuListProps={{
-          'aria-labelledby': 'menu-button',
+          'aria-labelledby': buttonId,
           ...MenuListProps,
         }}
         anchorOrigin={{
@@ -124,6 +133,7 @@ const CommonMenuButton = ({
             title,
             Icon,
             divider,
+            groupLabel,
             onClick,
             disabled,
             disabledReason,
@@ -133,6 +143,13 @@ const CommonMenuButton = ({
             linkState,
           }) => {
             if (divider) return <Divider key={key} />;
+            if (groupLabel) {
+              return (
+                <ListSubheader key={key} role='presentation' disableSticky>
+                  {title}
+                </ListSubheader>
+              );
+            }
 
             const props = {
               'aria-label': ariaLabel,
@@ -180,6 +197,7 @@ const CommonMenuButton = ({
                   component={RouterLink}
                   to={to}
                   state={linkState}
+                  onClick={() => setAnchorEl(null)}
                   openInNew={openInNew}
                   Icon={openInNew ? false : undefined} // use menu icon instead of link icon
                 >
