@@ -4,5 +4,6 @@ fragment GlobalFeatureFlagFields on GlobalFeatureFlags {
   bulkVoidEnabled
   externalReferralsEnabled
   mciIdEnabled
+  clientExternalIdLabels
   esgFundingReportEnabled
 }

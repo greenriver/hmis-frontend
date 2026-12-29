@@ -7,6 +7,7 @@ import RequiredLabel from '@/modules/form/components/RequiredLabel';
 import CommonSearchInput, {
   CommonSearchInputProps,
 } from '@/modules/search/components/CommonSearchInput';
+import { getClientSearchText } from '@/modules/search/util/clientSearchText';
 
 export interface ClientTextSearchInputProps extends CommonSearchInputProps {
   showSearchTips?: boolean;
@@ -14,35 +15,8 @@ export interface ClientTextSearchInputProps extends CommonSearchInputProps {
   label?: string | null;
 }
 
-// NOTE: we should use translations for variations (like adding MCI ID) but its not set up yet for multiple envs
-
-const defaultSearchClientsPlaceholder =
-  'Search by name, DOB, SSN, or Personal ID';
-
-// NOTE: description should match actual behavior of ClientSearch concern in the warehouse
-const defaultSearchClientsHelperText =
-  'Search by name, DOB (mm/dd/yyyy), SSN (xxx-yy-zzzz), Warehouse ID, or Personal ID.';
 const defaultSearchTips =
   'It is often most efficient to search using the first few characters of the first name and last name, e.g. to find Jane Smith you might search for ja sm.';
-const getDefaultPlaceholderAndHelper = (mciEnabled: boolean) => {
-  if (!mciEnabled) {
-    return {
-      placeholder: defaultSearchClientsPlaceholder,
-      helper: defaultSearchClientsHelperText,
-    };
-  } else {
-    return {
-      placeholder: defaultSearchClientsPlaceholder.replace(
-        'or Personal ID',
-        'Personal ID, or MCI ID'
-      ),
-      helper: defaultSearchClientsHelperText.replace(
-        'or Personal ID',
-        'Personal ID, or MCI ID'
-      ),
-    };
-  }
-};
 
 const ClientTextSearchInput: React.FC<ClientTextSearchInputProps> = ({
   showSearchTips = false,
@@ -54,9 +28,10 @@ const ClientTextSearchInput: React.FC<ClientTextSearchInputProps> = ({
   const { globalFeatureFlags } = useGlobalFeatureFlags();
   const isTiny = useIsMobile('sm');
   const [placeholder, helperText] = useMemo(() => {
-    const { placeholder, helper } = getDefaultPlaceholderAndHelper(
-      !!globalFeatureFlags?.mciIdEnabled
-    );
+    const { placeholder, helper } = getClientSearchText({
+      mciEnabled: !!globalFeatureFlags?.mciIdEnabled,
+      externalIdLabels: globalFeatureFlags?.clientExternalIdLabels || [],
+    });
     // Construct helper text.
     // Even if helperText passed is `null`, we still need to show the `errorMessage` if present.
     // We hide helper text on tiny screens

@@ -141,7 +141,7 @@ export const RITA_ACKROYD = {
       identifier: '999',
       url: null,
       type: ExternalIdentifierType.ClientId,
-      label: 'Client ID',
+      label: 'HMIS ID',
       __typename: 'ExternalIdentifier',
     },
     {
@@ -689,10 +689,12 @@ export const getGlobalFeatureFlagsMock = {
   result: {
     data: {
       globalFeatureFlags: {
+        __typename: 'GlobalFeatureFlags',
         id: '1',
         coordinatedEntryEnabled: true,
         externalReferralsEnabled: false,
         mciIdEnabled: false,
+        clientExternalIdLabels: [],
       },
     },
   },
